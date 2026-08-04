@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "name": "Anand Krishnan", "rating": 5, "place": { "en": "Kozhikode", "ml": "കോഴിക്കോട്" }, "text": { "en": "Travelled with Paithrukam to Kashi — flawless planning, comfortable coach and a captain who cared like family.", "ml": "പൈതൃകത്തോടൊപ്പം കാശി യാത്ര ചെയ്തു — തികഞ്ഞ ആസൂത്രണം, സൗകര്യപ്രദമായ കോച്ച്, കുടുംബം പോലെ പരിഗണിക്കുന്ന ക്യാപ്റ്റൻ." } },
+    { "name": "Sreeja Menon", "rating": 5, "place": { "en": "Thrissur", "ml": "തൃശ്ശൂർ" }, "text": { "en": "Our Munnar family trip was perfectly organised — kids loved every stop. Food and hotels were excellent.", "ml": "മൂന്നാർ കുടുംബയാത്ര മനോഹരമായി സംഘടിപ്പിച്ചു — കുട്ടികൾക്ക് എല്ലാ സ്റ്റോപ്പും ഇഷ്ടമായി. ഭക്ഷണവും ഹോട്ടലുകളും മികച്ചത്." } },
+    { "name": "Rahul Nair", "rating": 5, "place": { "en": "Kochi", "ml": "കൊച്ചി" }, "text": { "en": "Chose the Varkala honeymoon package — private, peaceful and beautifully planned. Thank you team!", "ml": "വർക്കല ഹണിമൂൺ പാക്കേജ് തിരഞ്ഞെടുത്തു — സ്വകാര്യത, സമാധാനം, മനോഹര ആസൂത്രണം. നന്ദി ടീം!" } },
+    { "name": "Fathima P", "rating": 5, "place": { "en": "Malappuram", "ml": "മലപ്പുറം" }, "text": { "en": "Guruvayur trip with elders went so smoothly — pick-up, darshan help, meals, everything on time.", "ml": "മുതിർന്നവരോടൊപ്പം ഗുരുവായൂർ യാത്ര വളരെ സുഗമമായി — പിക്ക്-അപ്പ്, ദർശന സഹായം, ഭക്ഷണം എല്ലാം സമയത്ത്." } }
+  ]
+}

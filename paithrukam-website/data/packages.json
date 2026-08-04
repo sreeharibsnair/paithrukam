@@ -1,0 +1,122 @@
+{
+  "categories": [
+    { "id": "pilgrimage", "icon": "🛕", "label": { "en": "Pilgrimage", "ml": "തീർഥാടനം" } },
+    { "id": "heritage", "icon": "🏛️", "label": { "en": "Heritage", "ml": "പൈതൃകം" } },
+    { "id": "hills", "icon": "⛰️", "label": { "en": "Hill Stations", "ml": "മലനിരകൾ" } },
+    { "id": "family", "icon": "👨‍👩‍👧‍👦", "label": { "en": "Family", "ml": "കുടുംബം" } },
+    { "id": "honeymoon", "icon": "💑", "label": { "en": "Honeymoon", "ml": "ഹണിമൂൺ" } },
+    { "id": "adventure", "icon": "🥾", "label": { "en": "Adventure", "ml": "സാഹസികം" } }
+  ],
+  "packages": [
+    {
+      "id": "sabarimala-guruvayur", "category": "pilgrimage", "days": 3, "nights": 2, "price": 7999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1b96fba6d-87eb-44d4-bce6-84094bd732e0.png",
+      "title": { "en": "Sabarimala & Guruvayur Darshan", "ml": "ശബരിമല – ഗുരുവായൂർ ദർശനം" },
+      "desc": { "en": "Peaceful darshan tour covering Sabarimala and Guruvayur with A/C coach, stay and meals.", "ml": "ശബരിമല, ഗുരുവായൂർ ദർശനം ഉൾപ്പെടുന്ന സമാധാനപൂർണ്ണമായ തീർഥയാത്ര; എ/സി കോച്ച്, താമസം, ഭക്ഷണം ഉൾപ്പെടെ." },
+      "highlights": [
+        { "en": "Darshan assistance at both temples", "ml": "രണ്ട് ക്ഷേത്രങ്ങളിലും ദർശന സഹായം" },
+        { "en": "A/C semi-sleeper coach", "ml": "എ/സി സെമി-സ്ലീപ്പർ കോച്ച്" },
+        { "en": "Breakfast, lunch & dinner included", "ml": "പ്രഭാതഭക്ഷണം, ഉച്ചഭക്ഷണം, അത്താഴം ഉൾപ്പെടെ" }
+      ]
+    },
+    {
+      "id": "kashi-spiritual", "category": "pilgrimage", "days": 6, "nights": 5, "price": 15999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1b96fba6d-87eb-44d4-bce6-84094bd732e0.png",
+      "title": { "en": "Kashi Spiritual Trail", "ml": "കാശി ആത്മീയ യാത്ര" },
+      "desc": { "en": "Kashi Vishwanath, Prayagraj & Gaya spiritual circuit with guided rituals and comfortable stays.", "ml": "കാശി വിശ്വനാഥ്, പ്രയാഗ്രാജ്, ഗയ എന്നിവ ഉൾപ്പെടുന്ന ആത്മീയ യാത്ര; മാർഗ്ഗനിർദ്ദേശത്തോടെയുള്ള കർമ്മങ്ങൾ, സൗകര്യപ്രദമായ താമസം." },
+      "highlights": [
+        { "en": "Ganga aarti at Kashi", "ml": "കാശിയിൽ ഗംഗാ ആരതി" },
+        { "en": "Guided ritual support", "ml": "കർമ്മങ്ങൾക്ക് മാർഗ്ഗനിർദ്ദേശം" },
+        { "en": "Captain & meals on board", "ml": "ക്യാപ്റ്റനും ഭക്ഷണവും ഉൾപ്പെടെ" }
+      ]
+    },
+    {
+      "id": "travancore-heritage", "category": "heritage", "days": 2, "nights": 1, "price": 5499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c347d154-3fd6-4bd4-8cf1-7e41f66f5f79.png",
+      "title": { "en": "Travancore Heritage Trail", "ml": "തിരുവിതാംകൂർ പൈതൃക യാത്ര" },
+      "desc": { "en": "Padmanabhapuram Palace, heritage museums and old royal towns of southern Kerala.", "ml": "പദ്മനാഭപുരം കൊട്ടാരം, പൈതൃക മ്യൂസിയങ്ങൾ, തെക്കൻ കേരളത്തിലെ പഴയ രാജപട്ടണങ്ങൾ." },
+      "highlights": [
+        { "en": "Palace & museum entries", "ml": "കൊട്ടാര-മ്യൂസിയം പ്രവേശനം" },
+        { "en": "Heritage walk with guide", "ml": "ഗൈഡോടൊപ്പം ഹെറിറ്റേജ് വാക്ക്" },
+        { "en": "Weekend-friendly schedule", "ml": "വാരാന്ത്യ യാത്രയ്ക്ക് അനുയോജ്യം" }
+      ]
+    },
+    {
+      "id": "hampi-badami", "category": "heritage", "days": 5, "nights": 4, "price": 12499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/16dc12d4a-02be-43ec-b02a-a209624d2078.png",
+      "title": { "en": "Hampi & Badami Heritage Circuit", "ml": "ഹംപി – ബദാമി പൈതൃക സർക്യൂട്ട്" },
+      "desc": { "en": "UNESCO ruins of Hampi, cave temples of Badami and the grand Vijayanagara legacy.", "ml": "യുനെസ്കോ പൈതൃകമായ ഹംപി, ബദാമി ഗുഹാ ക്ഷേത്രങ്ങൾ, വിജയനഗര സാമ്രാജ്യത്തിന്റെ ചരിത്രം." },
+      "highlights": [
+        { "en": "Stone chariot & Virupaksha temple", "ml": "കല്ലു രഥം, വിരൂപാക്ഷ ക്ഷേത്രം" },
+        { "en": "Badami cave temples", "ml": "ബദാമി ഗുഹാ ക്ഷേത്രങ്ങൾ" },
+        { "en": "Guide included at monuments", "ml": "സ്മാരകങ്ങളിൽ ഗൈഡ് ഉൾപ്പെടെ" }
+      ]
+    },
+    {
+      "id": "munnar-thekkady", "category": "hills", "days": 3, "nights": 2, "price": 8499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1b6d049b9-e60a-441d-b357-4cbe174f5f11.png",
+      "title": { "en": "Munnar & Thekkady Escape", "ml": "മൂന്നാർ – തേക്കടി യാത്ര" },
+      "desc": { "en": "Tea gardens, misty viewpoints, spice plantations and a boat ride on Periyar lake.", "ml": "തേയില തോട്ടങ്ങൾ, മഞ്ഞണിഞ്ഞ കാഴ്ചകൾ, സുഗന്ധവ്യഞ്ജന തോട്ടങ്ങൾ, പെരിയാർ ബോട്ട് യാത്ര." },
+      "highlights": [
+        { "en": "Tea museum & garden walks", "ml": "ടീ മ്യൂസിയം, തോട്ട നടത്തം" },
+        { "en": "Periyar lake boat ride", "ml": "പെരിയാർ ബോട്ട് യാത്ര" },
+        { "en": "Waterfall & viewpoint stops", "ml": "വെള്ളച്ചാട്ട-കാഴ്ച സ്ഥലങ്ങൾ" }
+      ]
+    },
+    {
+      "id": "wayanad-misty", "category": "hills", "days": 2, "nights": 1, "price": 5999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1ed26ece7-7ed5-4aec-94da-a209624d207951e9705.png",
+      "title": { "en": "Wayanad Misty Hills", "ml": "വയനാട് മലയോര യാത്ര" },
+      "desc": { "en": "Waterfalls, viewpoints, caves and coffee estates of green Wayanad in a weekend.", "ml": "വെള്ളച്ചാട്ടങ്ങൾ, കാഴ്ചസ്ഥലങ്ങൾ, ഗുഹകൾ, കോഫി തോട്ടങ്ങൾ — ഒരു വാരാന്ത്യത്തിൽ പച്ച വയനാട്." },
+      "highlights": [
+        { "en": "Soochipara waterfall stop", "ml": "സൂചിപ്പാറ വെള്ളച്ചാട്ടം" },
+        { "en": "Edakkal caves visit", "ml": "എടക്കൽ ഗുഹ സന്ദർശനം" },
+        { "en": "Coffee estate tour", "ml": "കോഫി തോട്ട ടൂർ" }
+      ]
+    },
+    {
+      "id": "alleppey-kochi-family", "category": "family", "days": 3, "nights": 2, "price": 7499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/10873a55c-c7e3-4f2c-a73d-80ca9109cee7.png",
+      "title": { "en": "Alleppey Houseboat & Kochi Delight", "ml": "ആലപ്പുഴ ഹൗസ്ബോട്ട് – കൊച്ചി യാത്ര" },
+      "desc": { "en": "Premium houseboat cruise on the backwaters plus Kochi's forts, malls and Chinese fishing nets.", "ml": "കായലിൽ പ്രീമിയം ഹസ്ബോട്ട് യാത്ര, കൂടാതെ കൊച്ചിയിലെ കോട്ടകൾ, ചീനവലകൾ, ഷോപ്പിംഗ്." },
+      "highlights": [
+        { "en": "Overnight premium houseboat", "ml": "പ്രീമിയം ഹൗസ്ബോട്ടിൽ രാത്രി താമസം" },
+        { "en": "Fort Kochi heritage walk", "ml": "ഫോർട്ട് കൊച്ചി ഹെറിറ്റേജ് വാക്ക്" },
+        { "en": "Family-friendly hotels", "ml": "കുടുംബസൗഹൃദ ഹോട്ടലുകൾ" }
+      ]
+    },
+    {
+      "id": "rameswaram-kanyakumari", "category": "family", "days": 4, "nights": 3, "price": 9999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c159128b-85ad-4dfe-9cd3-d216edbaccfa.png",
+      "title": { "en": "Rameswaram & Kanyakumari Family Tour", "ml": "രാമേശ്വരം – കന്യാകുമാരി കുടുംബ യാത്ര" },
+      "desc": { "en": "Temple town of Rameswaram, sunrise at Kanyakumari and the beaches of the southern tip.", "ml": "രാമേശ്വരം ക്ഷേത്രം, കന്യാകുമാരി സൂര്യോദയം, തെക്കേ അറ്റത്തെ മനോഹര തീരങ്ങൾ." },
+      "highlights": [
+        { "en": "Rameswaram temple darshan", "ml": "രാമേശ്വരം ക്ഷേത്ര ദർശനം" },
+        { "en": "Kanyakumari sunrise point", "ml": "കന്യാകുമാരി സൂര്യോദയ കാഴ്ച" },
+        { "en": "Vivekananda rock ferry", "ml": "വിവേകാനന്ദ റോക്ക് ഫെറി യാത്ര" }
+      ]
+    },
+    {
+      "id": "varkala-honeymoon", "category": "honeymoon", "days": 4, "nights": 3, "price": 11999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c159128b-85ad-4dfe-9cd3-d216edbaccfa.png",
+      "title": { "en": "Varkala Cliff & Backwater Romance", "ml": "വർക്കല ക്ലിഫ് ഹണിമൂൺ" },
+      "desc": { "en": "Cliff-top sunsets, private backwater resort stay and candle-light dinners for two.", "ml": "കുന്നിൻ മുകളിലെ സൂര്യാസ്തമയം, സ്വകാര്യ റിസോർട്ട് താമസം, കാൻഡിൽ ലൈറ്റ് ഡിന്നർ — പ്രണയിക്കാനൊരു യാത്ര." },
+      "highlights": [
+        { "en": "Cliff-view premium stay", "ml": "ക്ലിഫ് വ്യൂ പ്രീമിയം താമസം" },
+        { "en": "Couple backwater cruise", "ml": "ദമ്പതികൾക്കായുള്ള കായൽ ക്രൂസ്" },
+        { "en": "Candle-light dinner", "ml": "കാൻഡിൽ ലൈറ്റ് ഡിന്നർ" }
+      ]
+    },
+    {
+      "id": "ghats-trek", "category": "adventure", "days": 2, "nights": 1, "price": 6499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1ed26ece7-7ed5-4aec-94da-a209624d207951e9705.png",
+      "title": { "en": "Western Ghats Trek & Waterfall Trail", "ml": "പശ്ചിമഘട്ട ട്രെക്ക് – വെള്ളച്ചാട്ട ട്രെയിൽ" },
+      "desc": { "en": "Guided monsoon treks, waterfall rappelling spots and campfire nights in the Ghats.", "ml": "മാൻസൂൺ ട്രെക്കുകൾ, വെള്ളച്ചാട്ട അഡ്വഞ്ചർ, ക്യാമ്പ് ഫയർ രാത്രികൾ — പശ്ചിമഘട്ടത്തിന്റെ സാഹസികത." },
+      "highlights": [
+        { "en": "Guided forest trek", "ml": "ഗൈഡഡ് വന ട്രെക്ക്" },
+        { "en": "Waterfall stops & dips", "ml": "വെള്ളച്ചാട്ട സ്റ്റോപ്പുകൾ" },
+        { "en": "Campfire & BBQ night", "ml": "ക്യാമ്പ് ഫയർ, ബാർബിക്യൂ രാത്രി" }
+      ]
+    }
+  ]
+}

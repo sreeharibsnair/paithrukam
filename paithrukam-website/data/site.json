@@ -1,0 +1,128 @@
+{
+  "brand": {
+    "name": "Paithrukam Tour Planners",
+    "tagline": { "en": "Journey through our heritage", "ml": "ഞങ്ങളുടെ പൈതൃകത്തിലൂടെ ഒരു യാത്ര" }
+  },
+  "contact": {
+    "phone": "+917306754397",
+    "phoneDisplay": "+91 73067 54397",
+    "whatsapp": "917306754397",
+    "email": "paithrukamtoursandtravels@gmail.com",
+    "location": { "en": "NITC, Calicut, Kerala, India", "ml": "എൻ.ഐ.ടി.സി, കോഴിക്കോട്, കേരളം" }
+  },
+  "social": {
+    "facebook": "https://facebook.com/your-page",
+    "instagram": "https://instagram.com/your-page",
+    "youtube": "https://youtube.com/@your-channel"
+  },
+  "nav": [
+    { "page": "home", "label": { "en": "Home", "ml": "ഹോം" } },
+    { "page": "packages", "label": { "en": "Packages", "ml": "പാക്കേജുകൾ" } },
+    { "page": "gallery", "label": { "en": "Gallery", "ml": "ഗാലറി" } },
+    { "page": "about", "label": { "en": "About Us", "ml": "ഞങ്ങളെക്കുറിച്ച്" } },
+    { "page": "contact", "label": { "en": "Contact", "ml": "ബന്ധപ്പെടുക" } }
+  ],
+  "hero": {
+    "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/11d2fb0f5-4c6c-4d00-9d46-c8046f2d1cbf.png",
+    "kicker": { "en": "Luxury A/C Semi-Sleeper Coach • From Kerala To All India", "ml": "ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ച് • കേരളത്തിൽ നിന്ന് അഖിലേന്ത്യയിലേക്ക്" },
+    "titlePre": { "en": "Experience", "ml": "അനുഭവിക്കൂ" },
+    "words": [
+      { "en": "Heritage Trails", "ml": "പൈതൃക ഇടങ്ങൾ" },
+      { "en": "Temple Towns", "ml": "ക്ഷേത്ര നഗരങ്ങൾ" },
+      { "en": "Misty Hills", "ml": "മഞ്ഞണിഞ്ഞ മലകൾ" },
+      { "en": "Calm Backwaters", "ml": "ശാന്തമായ കായലുകൾ" },
+      { "en": "Golden Coasts", "ml": "സുവർണ്ണ തീരങ്ങൾ" }
+    ],
+    "sub": { "en": "Premium luxury A/C semi-sleeper coach tours from Kerala to every corner of India — crafted around heritage, comfort and care.", "ml": "കേരളത്തിൽ നിന്ന് ഇന്ത്യയുടെ എല്ലാ കോണുകളിലേക്കും പ്രീമിയം ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ച് യാത്രകൾ — പൈതൃകം, സൗകര്യം, പരിഗണന എന്നിവ ചേർത്ത് ഒരുക്കിയത്." }
+  },
+  "stats": [
+    { "value": 250, "suffix": "+", "label": { "en": "Tours Completed", "ml": "പൂർത്തിയാക്കിയ യാത്രകൾ" } },
+    { "value": 10000, "suffix": "+", "label": { "en": "Happy Travellers", "ml": "സന്തുഷ്ട യാത്രക്കാർ" } },
+    { "value": 12, "suffix": "+", "label": { "en": "Years of Trust", "ml": "വിശ്വാസത്തിന്റെ വർഷങ്ങൾ" } },
+    { "value": 100, "suffix": "+", "label": { "en": "Destinations", "ml": "സഞ്ചാര ഇടങ്ങൾ" } }
+  ],
+  "about": {
+    "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c347d154-3fd6-4bd4-8cf1-7e41f66f5f79.png",
+    "title": { "en": "Rooted in Heritage, Moved by Care", "ml": "പൈതൃകത്തിൽ വേരൂന്നി, പരിഗണനയോടെ മുന്നോട്ട്" },
+    "story": [
+      { "en": "Paithrukam means the heritage passed down by our ancestors. We began in Kozhikode with one bus and one belief — that the journeys of our ancestors deserve to be travelled again, in comfort and in joy.", "ml": "പൈതൃകം betekenen പിതൃക്കൾക്ക് പകർന്ന പാരമ്പര്യം. ഒരൊറ്റ ബസിൽ, ഒരൊറ്റ വിശ്വാസത്തിൽ കോഴിക്കോട്ടു തുടങ്ങി — നമ്മുടെ പൂർവ്വികരുടെ യാത്രകൾ വീണ്ടും സൗകര്യത്തോടും സന്തോഷത്തോടും സഞ്ചരിക്കണം എന്ന വിശ്വാസം." },
+      { "en": "Today we run luxury A/C semi-sleeper coaches to pilgrimages and heritage trails across India, carrying thousands of travellers every year — every trip handled with the same care as a family journey.", "ml": "ഇന്ന് ഇന്ത്യയൊട്ടാകെ തീർഥാടനങ്ങളിലേക്കും പൈതൃക ഇടങ്ങളിലേക്കും ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ചുകളിൽ ആയിരക്കണക്കിന് യാത്രക്കാരെ ഞങ്ങൾ കൊണ്ടുപോകുന്നു — ഓരോ യാത്രയും ഒരു കുടുംബയാത്ര പോലെ പരിഗണനയോടെ." }
+    ],
+    "points": [
+      { "en": "Pick-up points across Kozhikode & Kerala", "ml": "കോഴിക്കോട് & കേരളം മുഴുവൻ പിക്ക്-അപ്പ് പോയിന്റുകൾ" },
+      { "en": "Custom packages for families & groups", "ml": "കുടുംബങ്ങൾക്കും ഗ്രൂപ്പുകൾക്കും ഇഷ്ടാനുസൃത പാക്കേജുകൾ" },
+      { "en": "Special pilgrimage itineraries with darshan support", "ml": "ദർശന സഹായത്തോടെ പ്രത്യേക തീർഥയാത്രാ ഷെഡ്യൂളുകൾ" },
+      { "en": "Trusted captain & driver team on every trip", "ml": "എല്ലാ യാത്രയിലും വിശ്വസ്തമായ ക്യാപ്റ്റൻ–ഡ്രൈവർ ടീം" }
+    ]
+  },
+  "whyUs": [
+    { "icon": "🛡️", "title": { "en": "Safety First", "ml": "സുരക്ഷ ആദ്യം" }, "text": { "en": "GPS-tracked coach, verified crew and 24×7 on-trip support.", "ml": "ജിപിഎസ് ട്രാക്കിംഗ് ഉള്ള കോച്ച്, പരിശോധിച്ച ജീവനക്കാർ, 24×7 പിന്തുണ." } },
+    { "icon": "🚌", "title": { "en": "Luxury Coach", "ml": "ലക്ഷറി കോച്ച്" }, "text": { "en": "A/C semi-sleeper push-back seats, curtains, reading lights & fresh interiors.", "ml": "എ/സി സെമി-സ്ലീപ്പർ സീറ്റുകൾ, ശുചിത്വമുള്ള സുഖകരമായ അകത്തളം." } },
+    { "icon": "🧭", "title": { "en": "Local Experts", "ml": "നാട്ടറിവ്" }, "text": { "en": "Captains who know every route, restaurant and temple schedule by heart.", "ml": "എല്ലാ വഴികളും ഷെഡ്യൂളുകളും നന്നായി അറിയുന്ന ക്യാപ്റ്റൻമാർ." } },
+    { "icon": "💰", "title": { "en": "Honest Pricing", "ml": "സുതാര്യമായ വില" }, "text": { "en": "Clear quotations with no hidden costs — group discounts available.", "ml": "മറഞ്ഞ ചെലവുകളില്ലാത്ത വ്യക്തമായ വില — ഗ്രൂപ്പ് ഡിസ്കൗണ്ട് ലഭ്യം." } }
+  ],
+  "safety": [
+    { "en": "Multi-axle A/C coach with periodic safety inspection", "ml": "പതിവ് സുരക്ഷാ പരിശോധനയുള്ള മൾട്ടി-ആക്സിൽ എ/സി കോച്ച്" },
+    { "en": "Experienced, verified & rested drivers for long routes", "ml": "ദൂരയാത്രകൾക്ക് പരിചയസമ്പന്നരായ, പരിശോധിച്ച ഡ്രൈവർമാർ" },
+    { "en": "Tour captain & first-aid kit on every trip", "ml": "എല്ലാ യാത്രയിലും ടൂർ ക്യാപ്റ്റനും ഫസ്റ്റ്-എയ്ഡ് കിറ്റും" },
+    { "en": "Trusted hotels & homely meals en route", "ml": "വഴിയിൽ വിശ്വസ്തമായ ഹോട്ടലുകളും വീട്ടുരുചി ഭക്ഷണവും" }
+  ],
+  "strings": {
+    "callNow": { "en": "Call Now", "ml": "വിളിക്കൂ" },
+    "explorePackages": { "en": "Explore Packages", "ml": "പാക്കേജുകൾ കാണുക" },
+    "talkToUs": { "en": "Talk to Us", "ml": "ഞങ്ങളോട് സംസാരിക്കൂ" },
+    "waHello": { "en": "Hello Paithrukam! I would like to know more about your tour packages.", "ml": "നമസ്കാരം, പൈതൃകം! ടൂർ പാക്കേജുകളെക്കുറിച്ച് കൂടുതൽ അറിയാൻ ആഗ്രഹമുണ്ട്." },
+    "waAbout": { "en": "Hello! I am interested in the package:", "ml": "നമസ്കാരം! ഈ പാക്കേജിൽ താൽപ്പര്യമുണ്ട്:" },
+    "aboutKicker": { "en": "Who We Are", "ml": "ഞങ്ങൾ ആരെന്ന്" },
+    "moreAbout": { "en": "More About Us", "ml": "കൂടുതൽ അറിയൂ" },
+    "planTrip": { "en": "Plan My Trip", "ml": "യാത്ര ആസൂത്രണം ചെയ്യൂ" },
+    "catKicker": { "en": "What We Offer", "ml": "ഞങ്ങളുടെ സേവനങ്ങൾ" },
+    "catTitle": { "en": "Tour Categories", "ml": "യാത്രാ വിഭാഗങ്ങൾ" },
+    "catSub": { "en": "From temple trails to mountain mist — pick the journey that calls you.", "ml": "ക്ഷേത്ര തീർഥയാത്രകൾ മുതൽ മലനിരകൾ വരെ — നിങ്ങളെ വിളിക്കുന്ന യാത്ര തിരഞ്ഞെടുക്കൂ." },
+    "toursLabel": { "en": "tours", "ml": "യാത്രകൾ" },
+    "featTitle": { "en": "Featured Journeys", "ml": "തിരഞ്ഞെടുത്ത യാത്രകൾ" },
+    "featSub": { "en": "Our travellers most-loved packages this season.", "ml": "ഈ സീസണിൽ യാത്രക്കാർ ഏറെ ഇഷ്ടപ്പെട്ട പാക്കേജുകൾ." },
+    "viewAll": { "en": "View All Packages", "ml": "എല്ലാ പാക്കേജുകളും കാണുക" },
+    "from": { "en": "from", "ml": "മുതൽ" },
+    "days": { "en": "Days", "ml": "ദിവസം" },
+    "nights": { "en": "Nights", "ml": "രാത്രി" },
+    "details": { "en": "Details", "ml": "വിവരങ്ങൾ" },
+    "enquire": { "en": "Enquire", "ml": "ചോദിക്കൂ" },
+    "all": { "en": "All", "ml": "എല്ലാം" },
+    "highlights": { "en": "Highlights", "ml": "പ്രധാന ഇനങ്ങൾ" },
+    "pkgPageTitle": { "en": "Our Tour Packages", "ml": "ഞങ്ങളുടെ ടൂർ പാക്കേജുകൾ" },
+    "pkgPageSub": { "en": "Every package runs on our luxury A/C semi-sleeper coach with a captain & driver team.", "ml": "എല്ലാ പാക്കേജുകളും ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ചിൽ, ക്യാപ്റ്റനും ഡ്രൈവറും അടങ്ങിയ ടീമിനൊപ്പം." },
+    "testiTitle": { "en": "Words From Our Travellers", "ml": "യാത്രക്കാരുടെ വാക്കുകൾ" },
+    "testiSub": { "en": "Real memories from real journeys.", "ml": "യഥാർത്ഥ യാത്രകളിൽ നിന്നുള്ള ഓർമ്മകൾ." },
+    "ctaTitle": { "en": "Ready For Your Next Journey?", "ml": "അടുത്ത യാത്രയ്ക്ക് തയ്യാറെ?" },
+    "ctaSub": { "en": "Call us or send an enquiry — we will plan the rest.", "ml": "വിളിക്കൂ അല്ലെങ്കിൽ അന്വേഷണം അയക്കൂ — ബാക്കി ഞങ്ങൾ ആസൂത്രണം ചെയ്യാം." },
+    "galTitle": { "en": "Moments We Made", "ml": "ഓർമ്മകളുടെ നിമിഷങ്ങൾ" },
+    "galSub": { "en": "Snapshots from our journeys across Kerala and India.", "ml": "കേരളത്തിലും ഇന്ത്യയിലും ഞങ്ങളുടെ യാത്രകളിൽ നിന്നുള്ള നിമിഷങ്ങൾ." },
+    "aboutPageTitle": { "en": "Our Story", "ml": "ഞങ്ങളുടെ കഥ" },
+    "aboutPageSub": { "en": "A journey that began with heritage — and grew into thousands of journeys.", "ml": "പൈതൃകത്തിൽ തുടങ്ങി, ആയിരക്കണക്കിന് യാത്രകളായി വളർന്ന കഥ." },
+    "whyTitle": { "en": "Why Travel With Us", "ml": "എന്തുകൊണ്ട് ഞങ്ങളോടൊപ്പം യാത്ര ചെയ്യണം" },
+    "safeKicker": { "en": "Our Promise", "ml": "ഞങ്ങളുടെ വാഗ്ദാനം" },
+    "safeTitle": { "en": "Safety & Comfort First", "ml": "സുരക്ഷയും സൗകര്യവും ആദ്യം" },
+    "contactPageTitle": { "en": "Get In Touch", "ml": "ബന്ധപ്പെടുക" },
+    "contactPageSub": { "en": "Call, WhatsApp or send an enquiry — we reply quickly.", "ml": "വിളിക്കൂ, വാട്സ്ആപ്പ് അയക്കൂ, അല്ലെങ്കിൽ അന്വേഷണം അയക്കൂ — ഞങ്ങൾ പെട്ടെന്ന് മറുപടി നൽകും." },
+    "formTitle": { "en": "Send an Enquiry", "ml": "അന്വേഷണം അയയ്ക്കൂ" },
+    "formSub": { "en": "Tell us your plan — we will call you back with the best package.", "ml": "നിങ്ങളുടെ പ്ലാൻ പറയൂ — മികച്ച പാക്കേജുമായി ഞങ്ങൾ തിരികെ വിളിക്കാം." },
+    "form": {
+      "name": { "en": "Your Name", "ml": "പേര്" },
+      "phone": { "en": "Phone Number", "ml": "ഫോൺ നമ്പർ" },
+      "email": { "en": "Email (optional)", "ml": "ഇമെയിൽ (നിർബന്ധമില്ല)" },
+      "date": { "en": "Tentative Travel Date", "ml": "യാത്രാ തീയതി (ഏകദേശം)" },
+      "pkg": { "en": "Interested Package", "ml": "താൽപ്പര്യമുള്ള പാക്കേജം" },
+      "msg": { "en": "Message", "ml": "സന്ദേശം" },
+      "sendEmail": { "en": "Send via Email", "ml": "ഇമെയിൽ വഴി അയയ്ക്കൂ" },
+      "sendWa": { "en": "Send via WhatsApp", "ml": "വാട്സ്ആപ്പ് വഴി അയയ്ക്കൂ" },
+      "general": { "en": "General Enquiry", "ml": "പൊതു അന്വേഷണം" }
+    },
+    "footerAbout": { "en": "Luxury A/C semi-sleeper coach tours starting from Kerala to every corner of India — pilgrimages, heritage trails, hills and backwaters.", "ml": "കേരളത്തിൽ നിന്ന് ഇന്ത്യയുടെ എല്ലാ കോണുകളിലേക്കും ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ച് യാത്രകൾ — തീർഥാടനം, പൈതൃകം, മലനിരകൾ, കായലുകൾ." },
+    "quickLinks": { "en": "Quick Links", "ml": "ക്വിക്ക് ലിങ്കുകൾ" },
+    "ourPackages": { "en": "Our Packages", "ml": "ഞങ്ങളുടെ പാക്കേജുകൾ" },
+    "reachUs": { "en": "Reach Us", "ml": "ബന്ധപ്പെടുക" },
+    "officeHours": { "en": "Open daily 9:00 AM – 7:00 PM", "ml": "ദിവസവും 9:00 രാവിലെ – 7:00 വൈകിട്ട്" },
+    "rights": { "en": "All rights reserved.", "ml": "എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം." }
+  }
+}
