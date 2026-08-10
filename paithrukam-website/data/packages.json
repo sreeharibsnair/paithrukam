@@ -23,6 +23,7 @@
     },
     {
       "id": "sabarimala-guruvayur",
+      "disabled": true,
       "category": "pilgrimage",
       "days": 3,
       "nights": 2,
