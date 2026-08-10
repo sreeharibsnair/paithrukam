@@ -1,0 +1,118 @@
+{
+  "categories": [
+    { "id": "pilgrimage", "icon": "🛕", "label": { "en": "Pilgrimage", "ml": "തീർഥാടനം" } },
+    { "id": "heritage", "icon": "🏛️", "label": { "en": "Heritage", "ml": "പൈതൃകം" } },
+    { "id": "hills", "icon": "⛰️", "label": { "en": "Hill Stations", "ml": "മലനിരകൾ" } },
+    { "id": "family", "icon": "👨‍👩‍👧‍👦", "label": { "en": "Family", "ml": "കുടുംബം" } },
+    { "id": "adventure", "icon": "🥾", "label": { "en": "Adventure", "ml": "സാഹസികം" } }
+  ],
+  "packages": [
+    {
+      "id": "mahabharathayatra",
+      "category": "pilgrimage",
+      "days": 33,
+      "price": 149000,
+      "image": "blob:https://gemini.google.com/746e5c08-f465-4dfb-b16f-48f43b0a91f8",
+      "title": { "en": "MahaBharatha Yatra - All India Bus Trip", "ml": "മഹാഭാരത യാത്ര - ഓൾ ഇന്ത്യ ബസ്" },
+      "desc": { "en": "33-Day MahaBharatha Yatra & 12 Jyotirlinga Maha Pilgrimage - details available on request.", "ml": "33 ദിവസത്തെ മഹാഭാരതയാത്ര - വിശദാംശങ്ങൾ ചോദിക്കൂ." },
+      "highlights": [
+        { "en": "Darshan at all 12 Jyotirlingas", "ml": "12 ജ്യോതിർലിംഗങ്ങളിൽ ദർശനം" },
+        { "en": "Kedarnath Trek & Darshan", "ml": "കേദാർനാഥ് ട്രെക്കും ദർശനവും" },
+        { "en": "Visit ancient temples, caves & heritage sites", "ml": "പുരാതന ക്ഷേത്രങ്ങൾ, ഗുഹകൾ, പൈതൃക കേന്ദ്രങ്ങൾ" }
+      ]
+    },
+    {
+      "id": "sabarimala-guruvayur",
+      "category": "pilgrimage",
+      "days": 3,
+      "nights": 2,
+      "price": 7999,
+      "image": "https://image.qwenlm.ai/public_source/.../sabarimala.png",
+      "title": { "en": "Sabarimala & Guruvayur Darshan", "ml": "ശബരിമല - ഗുരുവായൂർ ദർശനം" },
+      "desc": { "en": "Peaceful darshan tour covering Sabarimala and Guruvayur with A/C coach, stay and meals.", "ml": "ശബരിമല, ഗുരുവായൂർ ദർശനം - എ/സി കോച്ച്, താമസം, ഭക്ഷണം." },
+      "highlights": [
+        { "en": "Darshan assistance", "ml": "ദർശന സഹായം" },
+        { "en": "A/C semi-sleeper coach", "ml": "എ/സി സെമി-സ്ലീപ്പർ കോച്ച്" }
+      ]
+    },
+    {
+      "id": "kashi-spiritual",
+      "category": "pilgrimage",
+      "days": 6,
+      "nights": 5,
+      "price": 15999,
+      "image": "https://image.qwenlm.ai/public_source/.../kashi.png",
+      "title": { "en": "Kashi Spiritual Trail", "ml": "കാശി ആത്മീയ യാത്ര" },
+      "desc": { "en": "Kashi Vishwanath, Prayagraj & Gaya spiritual circuit with guided rituals and comfortable stays.", "ml": "കാശി - പ്രയാഗ്രാജ് - ഗയ - മാർഗ്ഗനിർദ്ദേശത്തോടെയുള്ള ആത്മീയ യാത്ര." },
+      "highlights": [
+        { "en": "Ganga aarti at Kashi", "ml": "കാശിയിൽ ഗംഗാ ഓർതി" },
+        { "en": "Guided ritual support", "ml": "കർമ്മങ്ങൾക്ക് മാർഗ്ഗനിർദ്ദേശം" }
+      ]
+    },
+    {
+      "id": "travancore-heritage",
+      "category": "heritage",
+      "days": 2,
+      "nights": 1,
+      "price": 5499,
+      "image": "https://image.qwenlm.ai/public_source/.../travancore.png",
+      "title": { "en": "Travancore Heritage Trail", "ml": "തിരുവിതാംകൂർ പൈതൃക യാത്ര" },
+      "desc": { "en": "Padmanabhapuram Palace, heritage museums and old royal towns of southern Kerala.", "ml": "പദ്മനാഭപുരം കൊട്ടാരം, പൈതൃക മ്യൂസിയങ്ങൾ." },
+      "highlights": [
+        { "en": "Palace & museum entries", "ml": "കൊട്ടാര-മ്യൂസിയം പ്രവേശനം" },
+        { "en": "Heritage walk with guide", "ml": "ഗൈഡോടൊപ്പം ഹെറിറ്റേജ് വാക്ക്" }
+      ]
+    },
+    {
+      "id": "hampi-badami",
+      "category": "heritage",
+      "days": 5,
+      "nights": 4,
+      "price": 12499,
+      "image": "https://image.qwenlm.ai/public_source/.../hampi.png",
+      "title": { "en": "Hampi & Badami Heritage Circuit", "ml": "ഹംപി - ബദാമി പൈതൃക സർക്യൂട്ട്" },
+      "desc": { "en": "UNESCO ruins of Hampi, cave temples of Badami and the Vijayanagara legacy.", "ml": "ഹംപി യുനെസ്കോ, ബദാമി ഗുഹാ ക്ഷേത്രങ്ങൾ." },
+      "highlights": [
+        { "en": "Stone chariot & Virupaksha temple", "ml": "കല്ലുചക്രം, വിരൂപാക്ഷ ക്ഷേത്രം" }
+      ]
+    },
+    {
+      "id": "munnar-thekkady",
+      "category": "hills",
+      "days": 3,
+      "nights": 2,
+      "price": 8499,
+      "image": "https://image.qwenlm.ai/public_source/.../munnar.png",
+      "title": { "en": "Munnar & Thekkady Escape", "ml": "മൂന്നാർ - തേക്കടി യാത്ര" },
+      "desc": { "en": "Tea gardens, misty viewpoints and a boat ride on Periyar lake.", "ml": "തേയില തോട്ടങ്ങൾ, കാഴ്ചകൾ, പെരിയാർ ബോട്ട് യാത്ര." },
+      "highlights": [
+        { "en": "Tea museum & garden walks", "ml": "ടീ മ്യൂസിയം, തോട്ട നടത്തം" }
+      ]
+    },
+    {
+      "id": "wayanad-misty",
+      "category": "hills",
+      "days": 2,
+      "nights": 1,
+      "price": 5999,
+      "image": "https://1.bp.blogspot.com/-BPo2A16xMLw/XzJj9s36E_I/AAAAAAAAAWU/U_f1xwv2EYshHIGoMnnlC2YdvoiyULIdgCLcBGAsYHQ/s1024/wayanad-places-to-visit.jpg",
+      "title": { "en": "Wayanad Misty Hills", "ml": "വയനാട് മലയോര യാത്ര" },
+      "desc": { "en": "Waterfalls, viewpoints, caves and coffee estates of green Wayanad in a weekend.", "ml": "വെള്ളച്ചാട്ടങ്ങൾ, കാഴ്ചസ്ഥലങ്ങൾ, കോഫി തോട്ടങ്ങൾ." },
+      "highlights": [
+        { "en": "Thusharagiri Waterfall", "ml": "തുഷാരഗിരി വെള്ളച്ചാട്ടം" }
+      ]
+
+    },
+    {
+      "id": "kakkadampoyil",
+      "category": "adventure",
+      "image": "https://tripunplanned.com/wp-content/uploads/2024/07/kakkadampoyil-images-edited-1024x576.jpg",
+      "title": { "en": "Western Ghats Trek", "ml": "പശ്ചിമഘട്ട ട്രെക്ക്" },
+      "desc": { "en": "Guided treks,resort stay and campfire nights.", "ml": "ഗൈഡഡ് ട്രെക്കുകൾ, വെള്ളച്ചാട്ട സാഹസികത." },
+      "highlights": [
+        { "en": "Guided forest trek", "ml": "ഗൈഡഡ് വന ട്രെക്ക്" },
+        { "en": "Campfire & BBQ night", "ml": "ക്യാമ്പ് ഫയർ, ബാർബിക്യൂ രാത്രി" }
+      ]
+    }
+  ]
+}

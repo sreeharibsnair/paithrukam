@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "name": "Anand Krishnan", "rating": 5, "place": { "en": "Kozhikode", "ml": "കോഴിക്കോട്" }, "text": { "en": "Travelled with Paithrukam to Kashi — flawless planning, comfortable coach and a captain who cared like family.", "ml": "പൈതൃകത്തോടൊപ്പം കാശിയിലേക്ക് യാത്ര ചെയ്തു - മികച്ച പ്ലാനിംഗ്, സൗകര്യപ്രദമായ കോച്ച്, കുടുംബാംഗത്തെപ്പോലെ നോക്കിക്കണ്ട ക്യാപ്റ്റൻ." } },
+    { "name": "Sreeja Menon", "rating": 5, "place": { "en": "Thrissur", "ml": "തൃശ്ശൂർ" }, "text": { "en": "Our Nalambalam family trip was perfectly organised — kids loved every stop. Food and hotels were excellent.", "ml": "ഞങ്ങളുടെ നാലമ്പലം കുടുംബ യാത്ര വളരെ മനോഹരമായി ക്രമീകരിച്ചിരുന്നു - കുട്ടികൾ എല്ലാ സ്ഥലങ്ങളും ആസ്വദിച്ചു. ഭക്ഷണവും ഹോട്ടലുകളും മികച്ചതായിരുന്നു." } },
+    { "name": "Rahul Nair", "rating": 5, "place": { "en": "Kochi", "ml": "കൊച്ചി" }, "text": { "en": "17 Days all India Trip with 37 other travellers...Got a big family through this trip", "ml": "37 മറ്റ് യാത്രക്കാർക്കൊപ്പമുള്ള 17 ദിവസത്തെ ഓൾ ഇന്ത്യ യാത്ര... ഈ യാത്രയിലൂടെ ഞങ്ങൾക്ക് ഒരു വലിയ കുടുംബത്തെ ലഭിച്ചു" } },
+    { "name": "Gireesh K P", "rating": 5, "place": { "en": "Malappuram", "ml": "മലപ്പുറം" }, "text": { "en": "21 days All India trip with elders went so smoothly — pick-up, darshan help, meals, everything on time.", "ml": "മുതിർന്നവർക്കൊപ്പമുള്ള 21 ദിവസത്തെ ഓൾ ഇന്ത്യ യാത്ര വളരെ സുഗമമായി നടന്നു - പിക്ക്-അപ്പ്, ദർശന സഹായം, ഭക്ഷണം, എല്ലാം കൃത്യസമയത്ത് ലഭിച്ചു." } }
+  ]
+}

@@ -1,0 +1,752 @@
+
+// ============ FILE: js/main.js ============
+'use strict';
+/* =========================================================
+   PAITHRUKAM TOUR PLANNERS — main.js
+   All content is loaded from data/*.json (edit those files).
+   Vanilla JS + GSAP (CDN) only.
+========================================================= */
+var qs = function (s, c) { return (c || document).querySelector(s); };
+var qsa = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); };
+
+var LANG = localStorage.getItem('ptpLang') || 'en';
+function L(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[LANG] || o.en || ''; }
+
+var SITE = null, PKG = null, GAL = null, TES = null;
+var wordTimer = null, slideTimer = null, slideIdx = 0, activeCat = 'all', lbIdx = 0, revealIO = null;
+
+var LOGO = '<svg class="logo-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+  '<circle cx="50" cy="50" r="40" fill="none" stroke="#1c2757" stroke-width="7" stroke-linecap="round" stroke-dasharray="213 39" transform="rotate(-55 50 50)"/>' +
+  '<circle cx="50" cy="50" r="29" fill="none" stroke="#5fb0bc" stroke-width="6" stroke-linecap="round" stroke-dasharray="150 33" transform="rotate(120 50 50)"/>' +
+  '<circle cx="50" cy="50" r="18" fill="none" stroke="#96c25c" stroke-width="5" stroke-linecap="round" stroke-dasharray="88 26" transform="rotate(-30 50 50)"/></svg>';
+
+var PAGES = { home: 'index.html', packages: 'packages.html', gallery: 'gallery.html', about: 'about.html', contact: 'contact.html' };
+
+function loadJSON(file) {
+  return fetch('data/' + file, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('Failed to load ' + file);
+    return r.json();
+  });
+}
+
+window.addEventListener('DOMContentLoaded', function () {
+  Promise.all([loadJSON('site.json'), loadJSON('packages.json'), loadJSON('gallery.json'), loadJSON('testimonials.json')])
+    .then(function (res) {
+      SITE = res[0]; PKG = res[1]; GAL = res[2]; TES = res[3];
+      document.documentElement.lang = LANG;
+      buildHeader(); buildFooter(); buildFloat();
+      renderPage();
+      setupReveals();
+      hidePreloader();
+    })
+    .catch(function () {
+      var box = qs('#dataError');
+      if (box) {
+        box.hidden = false;
+        box.innerHTML = '<strong>Could not load the JSON data files.</strong> If you opened this file directly (file://), serve the folder instead — e.g. run <code>python -m http.server 8000</code> and open <code>http://localhost:8000</code>. On any hosting it works as-is.<br><span>ഡാറ്റ ഫയലുകൾ ലോഡ് ആയില്ല. ഈ ഫോൾഡർ ഒരു ലോക്കൽ സെർവർ വഴി തുറക്കുക (ഉദാ: python -m http.server 8000).</span>';
+      }
+      hidePreloader();
+    });
+});
+
+function hidePreloader() {
+  var p = qs('#preloader');
+  if (!p) return;
+  p.classList.add('done');
+  setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 800);
+}
+
+/* ---------- header / footer / float ---------- */
+function buildHeader() {
+  var h = qs('#siteHeader'); if (!h || !SITE) return;
+  var s = SITE.strings;
+  var links = SITE.nav.map(function (n) {
+    return '<a class="nav-link' + (n.page === document.body.dataset.page ? ' active' : '') + '" href="' + PAGES[n.page] + '">' + esc(L(n.label)) + '</a>';
+  }).join('');
+  h.innerHTML =
+    '<div class="container header-in">' +
+      '<a class="brand" href="index.html">' + LOGO +
+        '<span class="brand-text"><strong>' + esc(SITE.brand.name) + '</strong><em>' + esc(L(SITE.brand.tagline)) + '</em></span></a>' +
+      '<nav class="nav" id="mainNav">' + links +
+        '<div class="nav-actions">' +
+          '<button class="lang-btn" data-action="lang">' + (LANG === 'en' ? 'മലയാളം' : 'English') + '</button>' +
+          '<a class="btn btn-gold btn-sm" href="tel:' + SITE.contact.phone + '">' + esc(L(s.callNow)) + '</a>' +
+        '</div>' +
+      '</nav>' +
+      '<button class="burger" data-action="menu" aria-label="Menu"><span></span><span></span><span></span></button>' +
+    '</div>';
+}
+
+function buildFooter() {
+  var f = qs('#siteFooter'); if (!f || !SITE) return;
+  var s = SITE.strings, c = SITE.contact;
+  var catLinks = PKG ? PKG.categories.map(function (cat) {
+    return '<a href="packages.html?cat=' + cat.id + '">' + esc(L(cat.label)) + '</a>';
+  }).join('') : '';
+  f.innerHTML =
+    '<div class="container footer-grid">' +
+      '<div class="f-col">' + LOGO +
+        '<h3>' + esc(SITE.brand.name) + '</h3>' +
+        '<p class="f-tag">' + esc(L(SITE.brand.tagline)) + '</p>' +
+        '<p class="f-about">' + esc(L(s.footerAbout)) + '</p>' +
+        '<div class="socials">' +
+          '<a target="_blank" rel="noopener" href="' + SITE.social.facebook + '" aria-label="Facebook">f</a>' +
+          '<a target="_blank" rel="noopener" href="' + SITE.social.instagram + '" aria-label="Instagram">ig</a>' +
+          '<a target="_blank" rel="noopener" href="' + SITE.social.youtube + '" aria-label="YouTube">yt</a>' +
+        '</div></div>' +
+      '<div class="f-col"><h4>' + esc(L(s.quickLinks)) + '</h4>' +
+        SITE.nav.map(function (n) { return '<a href="' + PAGES[n.page] + '">' + esc(L(n.label)) + '</a>'; }).join('') + '</div>' +
+      '<div class="f-col"><h4>' + esc(L(s.ourPackages)) + '</h4>' + catLinks + '</div>' +
+      '<div class="f-col"><h4>' + esc(L(s.reachUs)) + '</h4>' +
+        '<a href="tel:' + c.phone + '">📞 ' + esc(c.phoneDisplay) + '</a>' +
+        '<a href="mailto:' + c.email + '">✉️ ' + esc(c.email) + '</a>' +
+        '<a href="#">📍 ' + esc(L(c.location)) + '</a>' +
+        '<a href="#">🕘 ' + esc(L(s.officeHours)) + '</a>' +
+      '</div>' +
+    '</div>' +
+    '<div class="footer-bottom"><div class="container">© ' + new Date().getFullYear() + ' ' + esc(SITE.brand.name) + '. ' + esc(L(s.rights)) + '</div></div>';
+}
+
+function buildFloat() {
+  var w = qs('#waFloat'); if (!w || !SITE) return;
+  w.href = 'https://wa.me/' + SITE.contact.whatsapp + '?text=' + encodeURIComponent(L(SITE.strings.waHello));
+}
+
+/* ---------- page router ---------- */
+function renderPage() {
+  var page = document.body.dataset.page;
+  if (page === 'home') renderHome();
+  else if (page === 'packages') renderPackages();
+  else if (page === 'gallery') renderGallery();
+  else if (page === 'about') renderAbout();
+  else if (page === 'contact') renderContact();
+}
+
+function setLang(next) {
+  LANG = next;
+  localStorage.setItem('ptpLang', LANG);
+  document.documentElement.lang = LANG;
+  buildHeader(); buildFooter(); buildFloat();
+  renderPage();
+  setupReveals();
+}
+
+/* ---------- HOME ---------- */
+function renderHome() {
+  var s = SITE.strings, h = SITE.hero;
+  var bg = qs('#heroBg'); if (bg) bg.style.backgroundImage = 'url(' + h.image + ')';
+  setText('#heroKicker', L(h.kicker));
+  var title = qs('#heroTitle');
+  if (title) title.innerHTML = esc(L(h.titlePre)) + ' <span class="morph-word" id="morphWord">' + esc(L(h.words[0])) + '</span>';
+  setText('#heroSub', L(h.sub));
+  var cta = qs('#heroCta');
+  if (cta) cta.innerHTML =
+    '<a class="btn btn-gold" href="packages.html">' + esc(L(s.explorePackages)) + '</a>' +
+    '<a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/' + SITE.contact.whatsapp + '?text=' + encodeURIComponent(L(s.waHello)) + '">' + esc(L(s.talkToUs)) + '</a>';
+  var stats = qs('#heroStats');
+  if (stats) stats.innerHTML = SITE.stats.map(function (st) {
+    return '<div class="stat" data-reveal><strong data-count="' + st.value + '">0</strong><span>' + st.suffix + '</span><em>' + esc(L(st.label)) + '</em></div>';
+  }).join('');
+
+  var a = SITE.about;
+  var aImg = qs('#aboutImg'); if (aImg) aImg.src = a.image;
+  setText('#aboutKicker', L(s.aboutKicker));
+  setText('#aboutTitle', L(a.title));
+  var story = qs('#aboutStory');
+  if (story) story.innerHTML = a.story.slice(0, 2).map(function (p) { return '<p>' + esc(L(p)) + '</p>'; }).join('');
+  var pts = qs('#aboutPoints');
+  if (pts) pts.innerHTML = a.points.map(function (p) { return '<li>' + esc(L(p)) + '</li>'; }).join('');
+  var aCta = qs('#aboutCta');
+  if (aCta) aCta.innerHTML = '<a class="btn btn-navy" href="about.html">' + esc(L(s.moreAbout)) + '</a><a class="btn btn-gold" href="contact.html">' + esc(L(s.planTrip)) + '</a>';
+
+  setText('#catKicker', L(s.catKicker)); setText('#catTitle', L(s.catTitle)); setText('#catSub', L(s.catSub));
+  var cg = qs('#catGrid');
+  if (cg) cg.innerHTML = PKG.categories.map(function (cat) {
+    var count = PKG.packages.filter(function (p) { return p.category === cat.id; }).length;
+    return '<a class="cat-card" data-reveal href="packages.html?cat=' + cat.id + '"><span class="cat-icon">' + cat.icon + '</span><strong>' + esc(L(cat.label)) + '</strong><em>' + count + ' ' + esc(L(s.toursLabel)) + '</em></a>';
+  }).join('');
+
+  setText('#featTitle', L(s.featTitle)); setText('#featSub', L(s.featSub));
+  var fg = qs('#featGrid');
+  if (fg) {
+    fg.innerHTML = PKG.packages.slice(0, 3).map(function (p) { return packageCard(p); }).join('');
+    revealize(fg);
+  }
+  var fm = qs('#featMore');
+  if (fm) fm.innerHTML = '<a class="btn btn-navy" href="packages.html">' + esc(L(s.viewAll)) + '</a>';
+
+  setText('#testiTitle', L(s.testiTitle)); setText('#testiSub', L(s.testiSub));
+  buildSlider();
+
+  setText('#ctaTitle', L(s.ctaTitle)); setText('#ctaSub', L(s.ctaSub));
+  var cb = qs('#ctaBtns');
+  if (cb) cb.innerHTML =
+    '<a class="btn btn-gold" href="contact.html">' + esc(L(s.planTrip)) + '</a>' +
+    '<a class="btn btn-outline" href="tel:' + SITE.contact.phone + '">📞 ' + esc(SITE.contact.phoneDisplay) + '</a>';
+
+  startWordMorph();
+}
+
+/* ---------- package cards / modal ---------- */
+function catLabel(id) {
+  var cat = PKG.categories.filter(function (c) { return c.id === id; })[0];
+  return cat ? L(cat.label) : id;
+}
+function waLinkFor(pkg) {
+  return 'https://wa.me/' + SITE.contact.whatsapp + '?text=' + encodeURIComponent(L(SITE.strings.waAbout) + ' ' + L(pkg.title));
+}
+function packageCard(p) {
+  var s = SITE.strings;
+  return '<article class="card">' +
+    '<div class="card-media"><img loading="lazy" src="' + p.image + '" alt="' + esc(L(p.title)) + '"><span class="tag">' + esc(catLabel(p.category)) + '</span></div>' +
+    '<div class="card-body"><h3>' + esc(L(p.title)) + '</h3>' +
+    '<p class="card-meta">🗓 ' + p.days + ' ' + esc(L(s.days)) + ' / ' + p.nights + ' ' + esc(L(s.nights)) + '</p>' +
+    '<p class="card-desc">' + esc(L(p.desc)) + '</p>' +
+    '<div class="card-foot"><p class="price"><em>' + esc(L(s.from)) + '</em>₹' + Number(p.price).toLocaleString('en-IN') + '</p>' +
+    '<div class="card-btns"><button class="btn btn-navy btn-sm" data-action="open-modal" data-id="' + p.id + '">' + esc(L(s.details)) + '</button>' +
+    '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + waLinkFor(p) + '">' + esc(L(s.enquire)) + '</a></div></div></div></article>';
+}
+function openModal(id) {
+  var p = PKG.packages.filter(function (x) { return x.id === id; })[0];
+  if (!p) return;
+  var s = SITE.strings;
+  var body = qs('#modalBody');
+  body.innerHTML =
+    '<div class="modal-media"><img src="' + p.image + '" alt="' + esc(L(p.title)) + '"></div>' +
+    '<div class="modal-body"><span class="tag" style="position:static;display:inline-block;margin-bottom:.6rem">' + esc(catLabel(p.category)) + '</span>' +
+    '<h3>' + esc(L(p.title)) + '</h3>' +
+    '<p class="card-meta">🗓 ' + p.days + ' ' + esc(L(s.days)) + ' / ' + p.nights + ' ' + esc(L(s.nights)) + '</p>' +
+    '<p style="margin-top:.7rem">' + esc(L(p.desc)) + '</p>' +
+    '<h4 style="margin-top:1rem;color:var(--navy)">' + esc(L(s.highlights)) + '</h4>' +
+    '<ul class="hl-list">' + p.highlights.map(function (hl) { return '<li>' + esc(L(hl)) + '</li>'; }).join('') + '</ul>' +
+    '<p class="price"><em>' + esc(L(s.from)) + '</em>₹' + Number(p.price).toLocaleString('en-IN') + '</p>' +
+    '<div class="btn-row" style="margin-top:1.1rem">' +
+      '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLinkFor(p) + '">' + esc(L(s.enquire)) + '</a>' +
+      '<a class="btn btn-navy" href="tel:' + SITE.contact.phone + '">' + esc(L(s.callNow)) + '</a>' +
+    '</div></div>';
+  var m = qs('#pkgModal');
+  m.hidden = false;
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(function () { m.classList.add('open'); });
+}
+function closeModal() {
+  var m = qs('#pkgModal'); if (!m || m.hidden) return;
+  m.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(function () { m.hidden = true; }, 320);
+}
+
+/* ---------- PACKAGES page ---------- */
+function renderPackages() {
+  var s = SITE.strings;
+  setText('#pgTitle', L(s.pkgPageTitle)); setText('#pgSub', L(s.pkgPageSub));
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('cat')) activeCat = params.get('cat');
+  renderChips();
+  renderPackageGrid(true);
+}
+function renderChips() {
+  var s = SITE.strings, box = qs('#chips'); if (!box) return;
+  var html = '<button class="chip' + (activeCat === 'all' ? ' active' : '') + '" data-action="chip" data-cat="all">' + esc(L(s.all)) + '</button>';
+  html += PKG.categories.map(function (cat) {
+    return '<button class="chip' + (activeCat === cat.id ? ' active' : '') + '" data-action="chip" data-cat="' + cat.id + '">' + cat.icon + ' ' + esc(L(cat.label)) + '</button>';
+  }).join('');
+  box.innerHTML = html;
+}
+function renderPackageGrid(animate) {
+  var grid = qs('#pkgGrid'); if (!grid) return;
+  var list = PKG.packages.filter(function (p) { return activeCat === 'all' || p.category === activeCat; });
+  grid.innerHTML = list.map(function (p) { return packageCard(p); }).join('');
+  if (animate && window.gsap) {
+    gsap.fromTo('#pkgGrid .card', { y: 28, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.55, ease: 'power2.out', clearProps: 'all' });
+  }
+}
+
+/* ---------- GALLERY ---------- */
+function renderGallery() {
+  var s = SITE.strings;
+  setText('#galTitle', L(s.galTitle)); setText('#galSub', L(s.galSub));
+  var grid = qs('#galGrid'); if (!grid) return;
+  grid.innerHTML = GAL.items.map(function (g, i) {
+    return '<figure class="gal-item" data-action="lightbox" data-idx="' + i + '"><img loading="lazy" src="' + g.src + '" alt="' + esc(L(g.caption)) + '"><figcaption>' + esc(L(g.caption)) + '</figcaption></figure>';
+  }).join('');
+  revealize(grid);
+}
+function openLightbox(i) {
+  if (!GAL) return;
+  lbIdx = (i + GAL.items.length) % GAL.items.length;
+  var item = GAL.items[lbIdx];
+  qs('#lbImg').src = item.src;
+  qs('#lbCap').textContent = L(item.caption);
+  var lb = qs('#lightbox');
+  lb.hidden = false;
+  requestAnimationFrame(function () { lb.classList.add('open'); });
+}
+function closeLightbox() {
+  var lb = qs('#lightbox'); if (!lb || lb.hidden) return;
+  lb.classList.remove('open');
+  setTimeout(function () { lb.hidden = true; }, 300);
+}
+
+/* ---------- ABOUT ---------- */
+function renderAbout() {
+  var s = SITE.strings, a = SITE.about;
+  setText('#abPageTitle', L(s.aboutPageTitle)); setText('#abPageSub', L(s.aboutPageSub));
+  var img = qs('#abImg'); if (img) img.src = a.image;
+  setText('#abKicker', L(s.aboutKicker)); setText('#abTitle', L(a.title));
+  var story = qs('#abStory');
+  if (story) story.innerHTML = a.story.map(function (p) { return '<p style="margin-bottom:.8rem">' + esc(L(p)) + '</p>'; }).join('');
+  var pts = qs('#abPoints');
+  if (pts) pts.innerHTML = a.points.map(function (p) { return '<li>' + esc(L(p)) + '</li>'; }).join('');
+  setText('#whyTitle', L(s.whyTitle));
+  var wg = qs('#whyGrid');
+  if (wg) wg.innerHTML = SITE.whyUs.map(function (w) {
+    return '<div class="cat-card" data-reveal><span class="cat-icon">' + w.icon + '</span><strong>' + esc(L(w.title)) + '</strong><p>' + esc(L(w.text)) + '</p></div>';
+  }).join('');
+  setText('#safeKicker', L(s.safeKicker)); setText('#safeTitle', L(s.safeTitle));
+  var sl = qs('#safeList');
+  if (sl) sl.innerHTML = SITE.safety.map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join('');
+  var st = qs('#aboutStats');
+  if (st) st.innerHTML = SITE.stats.map(function (x) {
+    return '<div class="stat" data-reveal><strong data-count="' + x.value + '">0</strong><span>' + x.suffix + '</span><em>' + esc(L(x.label)) + '</em></div>';
+  }).join('');
+}
+
+/* ---------- CONTACT ---------- */
+function renderContact() {
+  var s = SITE.strings, c = SITE.contact;
+  setText('#ctPageTitle', L(s.contactPageTitle)); setText('#ctPageSub', L(s.contactPageSub));
+  var cards = qs('#contactCards');
+  if (cards) cards.innerHTML =
+    '<a class="info-card" href="tel:' + c.phone + '"><span class="ic">📞</span><strong>' + esc(L(s.callNow)) + '</strong><span>' + esc(c.phoneDisplay) + '</span></a>' +
+    '<a class="info-card" target="_blank" rel="noopener" href="https://wa.me/' + c.whatsapp + '"><span class="ic">💬</span><strong>WhatsApp</strong><span>' + esc(c.phoneDisplay) + '</span></a>' +
+    '<a class="info-card" href="mailto:' + c.email + '"><span class="ic">✉️</span><strong>Email</strong><span>' + esc(c.email) + '</span></a>' +
+    '<div class="info-card"><span class="ic">📍</span><strong>' + esc(L(s.reachUs)) + '</strong><span>' + esc(L(c.location)) + '</span></div>';
+  setText('#formTitle', L(s.formTitle)); setText('#formSub', L(s.formSub));
+  setText('#lbName', L(s.form.name)); setText('#lbPhone', L(s.form.phone)); setText('#lbEmail', L(s.form.email));
+  setText('#lbDate', L(s.form.date)); setText('#lbPkg', L(s.form.pkg)); setText('#lbMsg', L(s.form.msg));
+  setText('#btnSendEmail', L(s.form.sendEmail)); setText('#btnSendWa', L(s.form.sendWa));
+  var sel = qs('#fPkg');
+  if (sel) sel.innerHTML = '<option value="general">' + esc(L(s.form.general)) + '</option>' +
+    PKG.packages.map(function (p) { return '<option value="' + p.id + '">' + esc(L(p.title)) + '</option>'; }).join('');
+  var img = qs('#ctImg'); if (img) img.src = SITE.hero.image;
+  var form = qs('#enquiryForm');
+  if (form) form.onsubmit = function (e) {
+    e.preventDefault();
+    window.location.href = mailtoFromForm();
+  };
+}
+function formText() {
+  var s = SITE.strings;
+  var pkgSel = qs('#fPkg');
+  var pkgName = pkgSel.value === 'general' ? L(s.form.general) : L((PKG.packages.filter(function (p) { return p.id === pkgSel.value; })[0] || {}).title || '');
+  return {
+    subject: 'Tour Enquiry — ' + qs('#fName').value,
+    body: [
+      L(s.form.name) + ': ' + qs('#fName').value,
+      L(s.form.phone) + ': ' + qs('#fPhone').value,
+      L(s.form.email) + ': ' + (qs('#fEmail').value || '-'),
+      L(s.form.date) + ': ' + (qs('#fDate').value || '-'),
+      L(s.form.pkg) + ': ' + pkgName,
+      L(s.form.msg) + ': ' + (qs('#fMsg').value || '-')
+    ].join('\n')
+  };
+}
+function mailtoFromForm() {
+  var t = formText();
+  return 'mailto:' + SITE.contact.email + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.body);
+}
+function sendWaFromForm() {
+  var t = formText();
+  window.open('https://wa.me/' + SITE.contact.whatsapp + '?text=' + encodeURIComponent(t.body), '_blank');
+}
+
+/* ---------- testimonials slider ---------- */
+function buildSlider() {
+  var box = qs('#testiSlider'), dots = qs('#testiDots');
+  if (!box || !TES) return;
+  slideIdx = 0;
+  box.innerHTML = TES.items.map(function (t, i) {
+    return '<blockquote class="slide' + (i === 0 ? ' current' : '') + '"><p>“' + esc(L(t.text)) + '”</p>' +
+      '<footer><strong>' + esc(t.name) + '</strong><em>' + esc(L(t.place)) + '</em></footer>' +
+      '<span class="stars">' + '★'.repeat(t.rating || 5) + '</span></blockquote>';
+  }).join('');
+  if (dots) dots.innerHTML = TES.items.map(function (t, i) {
+    return '<button class="dot' + (i === 0 ? ' active' : '') + '" data-action="dot" data-idx="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>';
+  }).join('');
+  if (slideTimer) clearInterval(slideTimer);
+  slideTimer = setInterval(function () { stepSlide(1); }, 5200);
+}
+function stepSlide(d) {
+  var slides = qsa('.slide'), dots = qsa('.dot');
+  if (!slides.length) return;
+  slides[slideIdx].classList.remove('current');
+  if (dots[slideIdx]) dots[slideIdx].classList.remove('active');
+  slideIdx = (slideIdx + d + slides.length) % slides.length;
+  slides[slideIdx].classList.add('current');
+  if (dots[slideIdx]) dots[slideIdx].classList.add('active');
+}
+
+/* ---------- morph word cycle ---------- */
+function startWordMorph() {
+  if (wordTimer) clearInterval(wordTimer);
+  var el = qs('#morphWord');
+  if (!el || !SITE) return;
+  var words = SITE.hero.words, i = 0;
+  wordTimer = setInterval(function () {
+    el.classList.add('out');
+    setTimeout(function () {
+      i = (i + 1) % words.length;
+      el.textContent = L(words[i]);
+      el.classList.remove('out');
+      el.classList.add('in');
+      setTimeout(function () { el.classList.remove('in'); }, 460);
+    }, 420);
+  }, 2800);
+}
+
+/* ---------- reveal + counters ---------- */
+function setupReveals() {
+  if (!revealIO && 'IntersectionObserver' in window) {
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          revealIO.unobserve(en.target);
+          qsa('[data-count]', en.target).forEach(animateCount);
+          if (en.target.hasAttribute('data-count')) animateCount(en.target);
+        }
+      });
+    }, { threshold: 0.15 });
+  }
+  qsa('[data-reveal]').forEach(function (el) {
+    if (el.classList.contains('in')) return;
+    if (revealIO) revealIO.observe(el); else el.classList.add('in');
+  });
+}
+function revealize(container) {
+  qsa('.card, .gal-item', container).forEach(function (el) { el.setAttribute('data-reveal', ''); });
+  setupReveals();
+}
+function animateCount(el) {
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+  var t0 = null, dur = 1600;
+  function step(t) {
+    if (!t0) t0 = t;
+    var k = Math.min(1, (t - t0) / dur);
+    var eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(target * eased).toLocaleString('en-IN');
+    if (k < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ---------- helpers / events ---------- */
+function setText(sel, txt) { var el = qs(sel); if (el) el.textContent = txt; }
+
+document.addEventListener('click', function (e) {
+  var overlay = e.target.classList && e.target.classList.contains('modal');
+  if (overlay) {
+    if (e.target.id === 'pkgModal') closeModal();
+    if (e.target.id === 'lightbox') closeLightbox();
+    return;
+  }
+  var t = e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!t) return;
+  var a = t.getAttribute('data-action');
+  if (a === 'menu') { var nv = qs('#mainNav'); if (nv) nv.classList.toggle('open'); }
+  else if (a === 'lang') { setLang(LANG === 'en' ? 'ml' : 'en'); }
+  else if (a === 'open-modal') { openModal(t.getAttribute('data-id')); }
+  else if (a === 'close-modal') { closeModal(); }
+  else if (a === 'chip') { activeCat = t.getAttribute('data-cat'); renderChips(); renderPackageGrid(true); }
+  else if (a === 'lightbox') { openLightbox(parseInt(t.getAttribute('data-idx'), 10)); }
+  else if (a === 'lb-close') { closeLightbox(); }
+  else if (a === 'lb-prev') { openLightbox(lbIdx - 1); }
+  else if (a === 'lb-next') { openLightbox(lbIdx + 1); }
+  else if (a === 'dot') { var d = parseInt(t.getAttribute('data-idx'), 10); var diff = d - slideIdx; stepSlide(diff); }
+  else if (a === 'wa-send') { sendWaFromForm(); }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { closeModal(); closeLightbox(); }
+  if (!qs('#lightbox') || qs('#lightbox').hidden) return;
+  if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
+  if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+});
+
+{
+  "brand": {
+    "name": "Paithrukam Tour Planners",
+    "tagline": { "en": "Journey through our heritage", "ml": "ഞങ്ങളുടെ പൈതൃകത്തിലൂടെ ഒരു യാത്ര" }
+  },
+  "contact": {
+    "phone": "+917306754397",
+    "phoneDisplay": "+91 73067 54397",
+    "whatsapp": "917306754397",
+    "email": "paithrukamtoursandtravels@gmail.com",
+    "location": { "en": "NITC, Calicut, Kerala, India", "ml": "എൻ.ഐ.ടി.സി, കോഴിക്കോട്, കേരളം" }
+  },
+  "social": {
+    "facebook": "https://facebook.com/your-page",
+    "instagram": "https://instagram.com/your-page",
+    "youtube": "https://youtube.com/@your-channel"
+  },
+  "nav": [
+    { "page": "home", "label": { "en": "Home", "ml": "ഹോം" } },
+    { "page": "packages", "label": { "en": "Packages", "ml": "പാക്കേജുകൾ" } },
+    { "page": "gallery", "label": { "en": "Gallery", "ml": "ഗാലറി" } },
+    { "page": "about", "label": { "en": "About Us", "ml": "ഞങ്ങളെക്കുറിച്ച്" } },
+    { "page": "contact", "label": { "en": "Contact", "ml": "ബന്ധപ്പെടുക" } }
+  ],
+  "hero": {
+    "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/11d2fb0f5-4c6c-4d00-9d46-c8046f2d1cbf.png",
+    "kicker": { "en": "Luxury A/C Semi-Sleeper Coach • From Kerala To All India", "ml": "ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ച് • കേരളത്തിൽ നിന്ന് അഖിലേന്ത്യയിലേക്ക്" },
+    "titlePre": { "en": "Experience", "ml": "അനുഭവിക്കൂ" },
+    "words": [
+      { "en": "Heritage Trails", "ml": "പൈതൃക ഇടങ്ങൾ" },
+      { "en": "Temple Towns", "ml": "ക്ഷേത്ര നഗരങ്ങൾ" },
+      { "en": "Misty Hills", "ml": "മഞ്ഞണിഞ്ഞ മലകൾ" },
+      { "en": "Calm Backwaters", "ml": "ശാന്തമായ കായലുകൾ" },
+      { "en": "Golden Coasts", "ml": "സുവർണ്ണ തീരങ്ങൾ" }
+    ],
+    "sub": { "en": "Premium luxury A/C semi-sleeper coach tours from Kerala to every corner of India — crafted around heritage, comfort and care.", "ml": "കേരളത്തിൽ നിന്ന് ഇന്ത്യയുടെ എല്ലാ കോണുകളിലേക്കും പ്രീമിയം ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ച് യാത്രകൾ — പൈതൃകം, സൗകര്യം, പരിഗണന എന്നിവ ചേർത്ത് ഒരുക്കിയത്." }
+  },
+  "stats": [
+    { "value": 250, "suffix": "+", "label": { "en": "Tours Completed", "ml": "പൂർത്തിയാക്കിയ യാത്രകൾ" } },
+    { "value": 10000, "suffix": "+", "label": { "en": "Happy Travellers", "ml": "സന്തുഷ്ട യാത്രക്കാർ" } },
+    { "value": 12, "suffix": "+", "label": { "en": "Years of Trust", "ml": "വിശ്വാസത്തിന്റെ വർഷങ്ങൾ" } },
+    { "value": 100, "suffix": "+", "label": { "en": "Destinations", "ml": "സഞ്ചാര ഇടങ്ങൾ" } }
+  ],
+  "about": {
+    "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c347d154-3fd6-4bd4-8cf1-7e41f66f5f79.png",
+    "title": { "en": "Rooted in Heritage, Moved by Care", "ml": "പൈതൃകത്തിൽ വേരൂന്നി, പരിഗണനയോടെ മുന്നോട്ട്" },
+    "story": [
+      { "en": "Paithrukam means the heritage passed down by our ancestors. We began in Kozhikode with one bus and one belief — that the journeys of our ancestors deserve to be travelled again, in comfort and in joy.", "ml": "പൈതൃകം എന്നാൽ പിതൃക്കളിൽ നിന്ന് ലഭിക്കുന്ന പാരമ്പര്യം. ഒരൊറ്റ ബസിൽ, ഒരൊറ്റ വിശ്വാസത്തിൽ കോഴിക്കോട്ട് തുടങ്ങിയ യാത്ര — നമ്മുടെ പൂർവ്വികരുടെ ഇടങ്ങളിലേക്ക് വീണ്ടും, സൗകര്യത്തോടെ, സന്തോഷത്തോടെ സഞ്ചരിക്കണം എന്ന വിശ്വാസം." },
+      { "en": "Today we run luxury A/C semi-sleeper coaches to pilgrimages and heritage trails across India, carrying thousands of travellers every year — every trip handled with the same care as a family journey.", "ml": "ഇന്ന് ഇന്ത്യയൊട്ടാകെ തീർഥാടനങ്ങളിലേക്കും പൈതൃക ഇടങ്ങളിലേക്കും ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ചുകളിൽ ആയിരക്കണക്കിന് യാത്രക്കാരെ ഞങ്ങൾ കൊണ്ടുപോകുന്നു — ഓരോ യാത്രയും ഒരു കുടുംബയാത്ര പോലെ പരിഗണനയോടെ." }
+    ],
+    "points": [
+      { "en": "Pick-up points across Kozhikode & Kerala", "ml": "കോഴിക്കോട് & കേരളം മുഴുവൻ പിക്ക്-അപ്പ് പോയിന്റുകൾ" },
+      { "en": "Custom packages for families & groups", "ml": "കുടുംബങ്ങൾക്കും ഗ്രൂപ്പുകൾക്കും ഇഷ്ടാനുസൃത പാക്കേജുകൾ" },
+      { "en": "Special pilgrimage itineraries with darshan support", "ml": "ദർശന സഹായത്തോടെ പ്രത്യേക തീർഥയാത്രാ ഷെഡ്യൂളുകൾ" },
+      { "en": "Trusted captain & driver team on every trip", "ml": "എല്ലാ യാത്രയിലും വിശ്വസ്തമായ ക്യാപ്റ്റൻ–ഡ്രൈവർ ടീം" }
+    ]
+  },
+  "whyUs": [
+    { "icon": "🛡️", "title": { "en": "Safety First", "ml": "സുരക്ഷ ആദ്യം" }, "text": { "en": "GPS-tracked coach, verified crew and 24×7 on-trip support.", "ml": "ജിപിഎസ് ട്രാക്കിംഗ് ഉള്ള കോച്ച്, പരിശോധിച്ച ജീവനക്കാർ, 24×7 പിന്തുണ." } },
+    { "icon": "🚌", "title": { "en": "Luxury Coach", "ml": "ലക്ഷറി കോച്ച്" }, "text": { "en": "A/C semi-sleeper push-back seats, curtains, reading lights & fresh interiors.", "ml": "എ/സി സെമി-സ്ലീപ്പർ സീറ്റുകൾ, ശുചിത്വമുള്ള സുഖകരമായ അകത്തളം." } },
+    { "icon": "🧭", "title": { "en": "Local Experts", "ml": "നാട്ടറിവ്" }, "text": { "en": "Captains who know every route, restaurant and temple schedule by heart.", "ml": "എല്ലാ വഴികളും ഷെഡ്യൂളുകളും നന്നായി അറിയുന്ന ക്യാപ്റ്റൻമാർ." } },
+    { "icon": "💰", "title": { "en": "Honest Pricing", "ml": "സുതാര്യമായ വില" }, "text": { "en": "Clear quotations with no hidden costs — group discounts available.", "ml": "മറഞ്ഞ ചെലവുകളില്ലാത്ത വ്യക്തമായ വില — ഗ്രൂപ്പ് ഡിസ്കൗണ്ട് ലഭ്യം." } }
+  ],
+  "safety": [
+    { "en": "Multi-axle A/C coach with periodic safety inspection", "ml": "പതിവ് സുരക്ഷാ പരിശോധനയുള്ള മൾട്ടി-ആക്സിൽ എ/സി കോച്ച്" },
+    { "en": "Experienced, verified & rested drivers for long routes", "ml": "ദൂരയാത്രകൾക്ക് പരിചയസമ്പന്നരായ, പരിശോധിച്ച ഡ്രൈവർമാർ" },
+    { "en": "Tour captain & first-aid kit on every trip", "ml": "എല്ലാ യാത്രയിലും ടൂർ ക്യാപ്റ്റനും ഫസ്റ്റ്-എയ്ഡ് കിറ്റും" },
+    { "en": "Trusted hotels & homely meals en route", "ml": "വഴിയിൽ വിശ്വസ്തമായ ഹോട്ടലുകളും വീട്ടുരുചി ഭക്ഷണവും" }
+  ],
+  "strings": {
+    "callNow": { "en": "Call Now", "ml": "വിളിക്കൂ" },
+    "explorePackages": { "en": "Explore Packages", "ml": "പാക്കേജുകൾ കാണുക" },
+    "talkToUs": { "en": "Talk to Us", "ml": "ഞങ്ങളോട് സംസാരിക്കൂ" },
+    "waHello": { "en": "Hello Paithrukam! I would like to know more about your tour packages.", "ml": "നമസ്കാരം, പൈതൃകം! ടൂർ പാക്കേജുകളെക്കുറിച്ച് കൂടുതൽ അറിയാൻ ആഗ്രഹമുണ്ട്." },
+    "waAbout": { "en": "Hello! I am interested in the package:", "ml": "നമസ്കാരം! ഈ പാക്കേജിൽ താൽപ്പര്യമുണ്ട്:" },
+    "aboutKicker": { "en": "Who We Are", "ml": "ഞങ്ങൾ ആരെന്ന്" },
+    "moreAbout": { "en": "More About Us", "ml": "കൂടുതൽ അറിയൂ" },
+    "planTrip": { "en": "Plan My Trip", "ml": "യാത്ര ആസൂത്രണം ചെയ്യൂ" },
+    "catKicker": { "en": "What We Offer", "ml": "ഞങ്ങളുടെ സേവനങ്ങൾ" },
+    "catTitle": { "en": "Tour Categories", "ml": "യാത്രാ വിഭാഗങ്ങൾ" },
+    "catSub": { "en": "From temple trails to mountain mist — pick the journey that calls you.", "ml": "ക്ഷേത്ര തീർഥയാത്രകൾ മുതൽ മലനിരകൾ വരെ — നിങ്ങളെ വിളിക്കുന്ന യാത്ര തിരഞ്ഞെടുക്കൂ." },
+    "toursLabel": { "en": "tours", "ml": "യാത്രകൾ" },
+    "featTitle": { "en": "Featured Journeys", "ml": "തിരഞ്ഞെടുത്ത യാത്രകൾ" },
+    "featSub": { "en": "Our travellers most-loved packages this season.", "ml": "ഈ സീസണിൽ യാത്രക്കാർ ഏറെ ഇഷ്ടപ്പെട്ട പാക്കേജുകൾ." },
+    "viewAll": { "en": "View All Packages", "ml": "എല്ലാ പാക്കേജുകളും കാണുക" },
+    "from": { "en": "from", "ml": "മുതൽ" },
+    "days": { "en": "Days", "ml": "ദിവസം" },
+    "nights": { "en": "Nights", "ml": "രാത്രി" },
+    "details": { "en": "Details", "ml": "വിവരങ്ങൾ" },
+    "enquire": { "en": "Enquire", "ml": "ചോദിക്കൂ" },
+    "all": { "en": "All", "ml": "എല്ലാം" },
+    "highlights": { "en": "Highlights", "ml": "പ്രധാന ഇനങ്ങൾ" },
+    "pkgPageTitle": { "en": "Our Tour Packages", "ml": "ഞങ്ങളുടെ ടൂർ പാക്കേജുകൾ" },
+    "pkgPageSub": { "en": "Every package runs on our luxury A/C semi-sleeper coach with a captain & driver team.", "ml": "എല്ലാ പാക്കേജുകളും ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ചിൽ, ക്യാപ്റ്റനും ഡ്രൈവറും അടങ്ങിയ ടീമിനൊപ്പം." },
+    "testiTitle": { "en": "Words From Our Travellers", "ml": "യാത്രക്കാരുടെ വാക്കുകൾ" },
+    "testiSub": { "en": "Real memories from real journeys.", "ml": "യഥാർത്ഥ യാത്രകളിൽ നിന്നുള്ള ഓർമ്മകൾ." },
+    "ctaTitle": { "en": "Ready For Your Next Journey?", "ml": "അടുത്ത യാത്രയ്ക്ക് തയ്യാറെ?" },
+    "ctaSub": { "en": "Call us or send an enquiry — we will plan the rest.", "ml": "വിളിക്കൂ അല്ലെങ്കിൽ അന്വേഷണം അയക്കൂ — ബാക്കി ഞങ്ങൾ ആസൂത്രണം ചെയ്യാം." },
+    "galTitle": { "en": "Moments We Made", "ml": "ഓർമ്മകളുടെ നിമിഷങ്ങൾ" },
+    "galSub": { "en": "Snapshots from our journeys across Kerala and India.", "ml": "കേരളത്തിലും ഇന്ത്യയിലും ഞങ്ങളുടെ യാത്രകളിൽ നിന്നുള്ള നിമിഷങ്ങൾ." },
+    "aboutPageTitle": { "en": "Our Story", "ml": "ഞങ്ങളുടെ കഥ" },
+    "aboutPageSub": { "en": "A journey that began with heritage — and grew into thousands of journeys.", "ml": "പൈതൃകത്തിൽ തുടങ്ങി, ആയിരക്കണക്കിന് യാത്രകളായി വളർന്ന കഥ." },
+    "whyTitle": { "en": "Why Travel With Us", "ml": "എന്തുകൊണ്ട് ഞങ്ങളോടൊപ്പം യാത്ര ചെയ്യണം" },
+    "safeKicker": { "en": "Our Promise", "ml": "ഞങ്ങളുടെ വാഗ്ദാനം" },
+    "safeTitle": { "en": "Safety & Comfort First", "ml": "സുരക്ഷയും സൗകര്യവും ആദ്യം" },
+    "contactPageTitle": { "en": "Get In Touch", "ml": "ബന്ധപ്പെടുക" },
+    "contactPageSub": { "en": "Call, WhatsApp or send an enquiry — we reply quickly.", "ml": "വിളിക്കൂ, വാട്സ്ആപ്പ് അയക്കൂ, അല്ലെങ്കിൽ അന്വേഷണം അയക്കൂ — ഞങ്ങൾ പെട്ടെന്ന് മറുപടി നൽകും." },
+    "formTitle": { "en": "Send an Enquiry", "ml": "അന്വേഷണം അയയ്ക്കൂ" },
+    "formSub": { "en": "Tell us your plan — we will call you back with the best package.", "ml": "നിങ്ങളുടെ പ്ലാൻ പറയൂ — മികച്ച പാക്കേജുമായി ഞങ്ങൾ തിരികെ വിളിക്കാം." },
+    "form": {
+      "name": { "en": "Your Name", "ml": "പേര്" },
+      "phone": { "en": "Phone Number", "ml": "ഫോൺ നമ്പർ" },
+      "email": { "en": "Email (optional)", "ml": "ഇമെയിൽ (നിർബന്ധമില്ല)" },
+      "date": { "en": "Tentative Travel Date", "ml": "യാത്രാ തീയതി (ഏകദേശം)" },
+      "pkg": { "en": "Interested Package", "ml": "താൽപ്പര്യമുള്ള പാക്കേജം" },
+      "msg": { "en": "Message", "ml": "സന്ദേശം" },
+      "sendEmail": { "en": "Send via Email", "ml": "ഇമെയിൽ വഴി അയയ്ക്കൂ" },
+      "sendWa": { "en": "Send via WhatsApp", "ml": "വാട്സ്ആപ്പ് വഴി അയയ്ക്കൂ" },
+      "general": { "en": "General Enquiry", "ml": "പൊതു അന്വേഷണം" }
+    },
+    "footerAbout": { "en": "Luxury A/C semi-sleeper coach tours starting from Kerala to every corner of India — pilgrimages, heritage trails, hills and backwaters.", "ml": "കേരളത്തിൽ നിന്ന് ഇന്ത്യയുടെ എല്ലാ കോണുകളിലേക്കും ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ച് യാത്രകൾ — തീർഥാടനം, പൈതൃകം, മലനിരകൾ, കായലുകൾ." },
+    "quickLinks": { "en": "Quick Links", "ml": "ക്വിക്ക് ലിങ്കുകൾ" },
+    "ourPackages": { "en": "Our Packages", "ml": "ഞങ്ങളുടെ പാക്കേജുകൾ" },
+    "reachUs": { "en": "Reach Us", "ml": "ബന്ധപ്പെടുക" },
+    "officeHours": { "en": "Open daily 9:00 AM – 7:00 PM", "ml": "ദിവസവും 9:00 രാവിലെ – 7:00 വൈകിട്ട്" },
+    "rights": { "en": "All rights reserved.", "ml": "എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം." }
+  }
+}
+
+{
+  "categories": [
+    { "id": "pilgrimage", "icon": "🛕", "label": { "en": "Pilgrimage", "ml": "തീർഥാടനം" } },
+    { "id": "heritage", "icon": "🏛️", "label": { "en": "Heritage", "ml": "പൈതൃകം" } },
+    { "id": "hills", "icon": "⛰️", "label": { "en": "Hill Stations", "ml": "മലനിരകൾ" } },
+    { "id": "family", "icon": "👨‍👩‍👧‍👦", "label": { "en": "Family", "ml": "കുടുംബം" } },
+    { "id": "honeymoon", "icon": "💑", "label": { "en": "Honeymoon", "ml": "ഹണിമൂൺ" } },
+    { "id": "adventure", "icon": "🥾", "label": { "en": "Adventure", "ml": "സാഹസികം" } }
+  ],
+  "packages": [
+    {
+      "id": "sabarimala-guruvayur", "category": "pilgrimage", "days": 3, "nights": 2, "price": 7999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1b96fba6d-87eb-44d4-bce6-84094bd732e0.png",
+      "title": { "en": "Sabarimala & Guruvayur Darshan", "ml": "ശബരിമല – ഗുരുവായൂർ ദർശനം" },
+      "desc": { "en": "Peaceful darshan tour covering Sabarimala and Guruvayur with A/C coach, stay and meals.", "ml": "ശബരിമല, ഗുരുവായൂർ ദർശനം ഉൾപ്പെടുന്ന സമാധാനപൂർണ്ണമായ തീർഥയാത്ര; എ/സി കോച്ച്, താമസം, ഭക്ഷണം ഉൾപ്പെടെ." },
+      "highlights": [
+        { "en": "Darshan assistance at both temples", "ml": "രണ്ട് ക്ഷേത്രങ്ങളിലും ദർശന സഹായം" },
+        { "en": "A/C semi-sleeper coach", "ml": "എ/സി സെമി-സ്ലീപ്പർ കോച്ച്" },
+        { "en": "Breakfast, lunch & dinner included", "ml": "പ്രഭാതഭക്ഷണം, ഉച്ചഭക്ഷണം, അത്താഴം ഉൾപ്പെടെ" }
+      ]
+    },
+    {
+      "id": "kashi-spiritual", "category": "pilgrimage", "days": 6, "nights": 5, "price": 15999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1b96fba6d-87eb-44d4-bce6-84094bd732e0.png",
+      "title": { "en": "Kashi Spiritual Trail", "ml": "കാശി ആത്മീയ യാത്ര" },
+      "desc": { "en": "Kashi Vishwanath, Prayagraj & Gaya spiritual circuit with guided rituals and comfortable stays.", "ml": "കാശി വിശ്വനാഥ്, പ്രയാഗ്രാജ്, ഗയ എന്നിവ ഉൾപ്പെടുന്ന ആത്മീയ യാത്ര; മാർഗ്ഗനിർദ്ദേശത്തോടെയുള്ള കർമ്മങ്ങൾ, സൗകര്യപ്രദമായ താമസം." },
+      "highlights": [
+        { "en": "Ganga aarti at Kashi", "ml": "കാശിയിൽ ഗംഗാ ആരതി" },
+        { "en": "Guided ritual support", "ml": "കർമ്മങ്ങൾക്ക് മാർഗ്ഗനിർദ്ദേശം" },
+        { "en": "Captain & meals on board", "ml": "ക്യാപ്റ്റനും ഭക്ഷണവും ഉൾപ്പെടെ" }
+      ]
+    },
+    {
+      "id": "travancore-heritage", "category": "heritage", "days": 2, "nights": 1, "price": 5499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c347d154-3fd6-4bd4-8cf1-7e41f66f5f79.png",
+      "title": { "en": "Travancore Heritage Trail", "ml": "തിരുവിതാംകൂർ പൈതൃക യാത്ര" },
+      "desc": { "en": "Padmanabhapuram Palace, heritage museums and old royal towns of southern Kerala.", "ml": "പദ്മനാഭപുരം കൊട്ടാരം, പൈതൃക മ്യൂസിയങ്ങൾ, തെക്കൻ കേരളത്തിലെ പഴയ രാജപട്ടണങ്ങൾ." },
+      "highlights": [
+        { "en": "Palace & museum entries", "ml": "കൊട്ടാര-മ്യൂസിയം പ്രവേശനം" },
+        { "en": "Heritage walk with guide", "ml": "ഗൈഡോടൊപ്പം ഹെറിറ്റേജ് വാക്ക്" },
+        { "en": "Weekend-friendly schedule", "ml": "വാരാന്ത്യ യാത്രയ്ക്ക് അനുയോജ്യം" }
+      ]
+    },
+    {
+      "id": "hampi-badami", "category": "heritage", "days": 5, "nights": 4, "price": 12499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/16dc12d4a-02be-43ec-b02a-a209624d2078.png",
+      "title": { "en": "Hampi & Badami Heritage Circuit", "ml": "ഹംപി – ബദാമി പൈതൃക സർക്യൂട്ട്" },
+      "desc": { "en": "UNESCO ruins of Hampi, cave temples of Badami and the grand Vijayanagara legacy.", "ml": "യുനെസ്കോ പൈതൃകമായ ഹംപി, ബദാമി ഗുഹാ ക്ഷേത്രങ്ങൾ, വിജയനഗര സാമ്രാജ്യത്തിന്റെ ചരിത്രം." },
+      "highlights": [
+        { "en": "Stone chariot & Virupaksha temple", "ml": "കല്ലു രഥം, വിരൂപാക്ഷ ക്ഷേത്രം" },
+        { "en": "Badami cave temples", "ml": "ബദാമി ഗുഹാ ക്ഷേത്രങ്ങൾ" },
+        { "en": "Guide included at monuments", "ml": "സ്മാരകങ്ങളിൽ ഗൈഡ് ഉൾപ്പെടെ" }
+      ]
+    },
+    {
+      "id": "munnar-thekkady", "category": "hills", "days": 3, "nights": 2, "price": 8499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1b6d049b9-e60a-441d-b357-4cbe174f5f11.png",
+      "title": { "en": "Munnar & Thekkady Escape", "ml": "മൂന്നാർ – തേക്കടി യാത്ര" },
+      "desc": { "en": "Tea gardens, misty viewpoints, spice plantations and a boat ride on Periyar lake.", "ml": "തേയില തോട്ടങ്ങൾ, മഞ്ഞണിഞ്ഞ കാഴ്ചകൾ, സുഗന്ധവ്യഞ്ജന തോട്ടങ്ങൾ, പെരിയാർ ബോട്ട് യാത്ര." },
+      "highlights": [
+        { "en": "Tea museum & garden walks", "ml": "ടീ മ്യൂസിയം, തോട്ട നടത്തം" },
+        { "en": "Periyar lake boat ride", "ml": "പെരിയാർ ബോട്ട് യാത്ര" },
+        { "en": "Waterfall & viewpoint stops", "ml": "വെള്ളച്ചാട്ട-കാഴ്ച സ്ഥലങ്ങൾ" }
+      ]
+    },
+    {
+      "id": "wayanad-misty", "category": "hills", "days": 2, "nights": 1, "price": 5999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1ed26ece7-7ed5-4aec-94da-a209624d207951e9705.png",
+      "title": { "en": "Wayanad Misty Hills", "ml": "വയനാട് മലയോര യാത്ര" },
+      "desc": { "en": "Waterfalls, viewpoints, caves and coffee estates of green Wayanad in a weekend.", "ml": "വെള്ളച്ചാട്ടങ്ങൾ, കാഴ്ചസ്ഥലങ്ങൾ, ഗുഹകൾ, കോഫി തോട്ടങ്ങൾ — ഒരു വാരാന്ത്യത്തിൽ പച്ച വയനാട്." },
+      "highlights": [
+        { "en": "Soochipara waterfall stop", "ml": "സൂചിപ്പാറ വെള്ളച്ചാട്ടം" },
+        { "en": "Edakkal caves visit", "ml": "എടക്കൽ ഗുഹ സന്ദർശനം" },
+        { "en": "Coffee estate tour", "ml": "കോഫി തോട്ട ടൂർ" }
+      ]
+    },
+    {
+      "id": "alleppey-kochi-family", "category": "family", "days": 3, "nights": 2, "price": 7499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/10873a55c-c7e3-4f2c-a73d-80ca9109cee7.png",
+      "title": { "en": "Alleppey Houseboat & Kochi Delight", "ml": "ആലപ്പുഴ ഹൗസ്ബോട്ട് – കൊച്ചി യാത്ര" },
+      "desc": { "en": "Premium houseboat cruise on the backwaters plus Kochi's forts, malls and Chinese fishing nets.", "ml": "കായലിൽ പ്രീമിയം ഹസ്ബോട്ട് യാത്ര, കൂടാതെ കൊച്ചിയിലെ കോട്ടകൾ, ചീനവലകൾ, ഷോപ്പിംഗ്." },
+      "highlights": [
+        { "en": "Overnight premium houseboat", "ml": "പ്രീമിയം ഹൗസ്ബോട്ടിൽ രാത്രി താമസം" },
+        { "en": "Fort Kochi heritage walk", "ml": "ഫോർട്ട് കൊച്ചി ഹെറിറ്റേജ് വാക്ക്" },
+        { "en": "Family-friendly hotels", "ml": "കുടുംബസൗഹൃദ ഹോട്ടലുകൾ" }
+      ]
+    },
+    {
+      "id": "rameswaram-kanyakumari", "category": "family", "days": 4, "nights": 3, "price": 9999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c159128b-85ad-4dfe-9cd3-d216edbaccfa.png",
+      "title": { "en": "Rameswaram & Kanyakumari Family Tour", "ml": "രാമേശ്വരം – കന്യാകുമാരി കുടുംബ യാത്ര" },
+      "desc": { "en": "Temple town of Rameswaram, sunrise at Kanyakumari and the beaches of the southern tip.", "ml": "രാമേശ്വരം ക്ഷേത്രം, കന്യാകുമാരി സൂര്യോദയം, തെക്കേ അറ്റത്തെ മനോഹര തീരങ്ങൾ." },
+      "highlights": [
+        { "en": "Rameswaram temple darshan", "ml": "രാമേശ്വരം ക്ഷേത്ര ദർശനം" },
+        { "en": "Kanyakumari sunrise point", "ml": "കന്യാകുമാരി സൂര്യോദയ കാഴ്ച" },
+        { "en": "Vivekananda rock ferry", "ml": "വിവേകാനന്ദ റോക്ക് ഫെറി യാത്ര" }
+      ]
+    },
+    {
+      "id": "varkala-honeymoon", "category": "honeymoon", "days": 4, "nights": 3, "price": 11999,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c159128b-85ad-4dfe-9cd3-d216edbaccfa.png",
+      "title": { "en": "Varkala Cliff & Backwater Romance", "ml": "വർക്കല ക്ലിഫ് ഹണിമൂൺ" },
+      "desc": { "en": "Cliff-top sunsets, private backwater resort stay and candle-light dinners for two.", "ml": "കുന്നിൻ മുകളിലെ സൂര്യാസ്തമയം, സ്വകാര്യ റിസോർട്ട് താമസം, കാൻഡിൽ ലൈറ്റ് ഡിന്നർ — പ്രണയിക്കാനൊരു യാത്ര." },
+      "highlights": [
+        { "en": "Cliff-view premium stay", "ml": "ക്ലിഫ് വ്യൂ പ്രീമിയം താമസം" },
+        { "en": "Couple backwater cruise", "ml": "ദമ്പതികൾക്കായുള്ള കായൽ ക്രൂസ്" },
+        { "en": "Candle-light dinner", "ml": "കാൻഡിൽ ലൈറ്റ് ഡിന്നർ" }
+      ]
+    },
+    {
+      "id": "ghats-trek", "category": "adventure", "days": 2, "nights": 1, "price": 6499,
+      "image": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1ed26ece7-7ed5-4aec-94da-a209624d207951e9705.png",
+      "title": { "en": "Western Ghats Trek & Waterfall Trail", "ml": "പശ്ചിമഘട്ട ട്രെക്ക് – വെള്ളച്ചാട്ട ട്രെയിൽ" },
+      "desc": { "en": "Guided monsoon treks, waterfall rappelling spots and campfire nights in the Ghats.", "ml": "മാൻസൂൺ ട്രെക്കുകൾ, വെള്ളച്ചാട്ട അഡ്വഞ്ചർ, ക്യാമ്പ് ഫയർ രാത്രികൾ — പശ്ചിമഘട്ടത്തിന്റെ സാഹസികത." },
+      "highlights": [
+        { "en": "Guided forest trek", "ml": "ഗൈഡഡ് വന ട്രെക്ക്" },
+        { "en": "Waterfall stops & dips", "ml": "വെള്ളച്ചാട്ട സ്റ്റോപ്പുകൾ" },
+        { "en": "Campfire & BBQ night", "ml": "ക്യാമ്പ് ഫയർ, ബാർബിക്യൂ രാത്രി" }
+      ]
+    }
+  ]
+}
+
+{
+  "items": [
+    { "src": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/11d2fb0f5-4c6c-4d00-9d46-c8046f2d1cbf.png", "caption": { "en": "Our luxury A/C semi-sleeper coach", "ml": "ഞങ്ങളുടെ ലക്ഷറി എ/സി സെമി-സ്ലീപ്പർ കോച്ച്" } },
+    { "src": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1b6d049b9-e60a-441d-b357-4cbe174f5f11.png", "caption": { "en": "Munnar tea gardens at sunrise", "ml": "സൂര്യോദയത്തിൽ മൂന്നാർ തേയില തോട്ടങ്ങൾ" } },
+    { "src": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/10873a55c-c7e3-4f2c-a73d-80ca9109cee7.png", "caption": { "en": "Houseboat evening in Alleppey", "ml": "ആലപ്പുഴയിലെ ഹൗസ്ബോട്ട് വൈകുന്നേരം" } },
+    { "src": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1b96fba6d-87eb-44d4-bce6-84094bd732e0.png", "caption": { "en": "Temple lamps at dusk", "ml": "സന്ധ്യയ്ക്ക് ക്ഷേത്ര വിളക്കുകൾ" } },
+    { "src": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c159128b-85ad-4dfe-9cd3-d216edbaccfa.png", "caption": { "en": "Varkala cliff coast", "ml": "വർക്കല ക്ലിഫ് തീരം" } },
+    { "src": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1ed26ece7-7ed5-4aec-94da-a209624d207951e9705.png", "caption": { "en": "Monsoon falls, Wayanad", "ml": "വയനാട്ടിലെ മാൻസൂൺ വെള്ളച്ചാട്ടം" } },
+    { "src": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/16dc12d4a-02be-43ec-b02a-a209624d2078.png", "caption": { "en": "Hampi stone chariot heritage walk", "ml": "ഹംപി കൽരഥം — പൈതൃക നടത്തം" } },
+    { "src": "https://image.qwenlm.ai/public_source/8cb8ada5-1b4c-4830-93dd-f3bd43f96828/1c347d154-3fd6-4bd4-8cf1-7e41f66f5f79.png", "caption": { "en": "Nalukettu courtyard heritage stay", "ml": "നാലുകെട്ട് മുറ്റത്തെ പൈതൃക അനുഭവം" } }
+  ]
+}
+
+{
+  "items": [
+    { "name": "Anand Krishnan", "rating": 5, "place": { "en": "Kozhikode", "ml": "കോഴിക്കോട്" }, "text": { "en": "Travelled with Paithrukam to Kashi — flawless planning, comfortable coach and a captain who cared like family.", "ml": "പൈതൃകത്തോടൊപ്പം കാശി യാത്ര ചെയ്തു — തികഞ്ഞ ആസൂത്രണം, സൗകര്യപ്രദമായ കോച്ച്, കുടുംബം പോലെ പരിഗണിക്കുന്ന ക്യാപ്റ്റൻ." } },
+    { "name": "Sreeja Menon", "rating": 5, "place": { "en": "Thrissur", "ml": "തൃശ്ശൂർ" }, "text": { "en": "Our Munnar family trip was perfectly organised — kids loved every stop. Food and hotels were excellent.", "ml": "മൂന്നാർ കുടുംബയാത്ര മനോഹരമായി സംഘടിപ്പിച്ചു — കുട്ടികൾക്ക് എല്ലാ സ്റ്റോപ്പും ഇഷ്ടമായി. ഭക്ഷണവും ഹോട്ടലുകളും മികച്ചത്." } },
+    { "name": "Rahul Nair", "rating": 5, "place": { "en": "Kochi", "ml": "കൊച്ചി" }, "text": { "en": "Chose the Varkala honeymoon package — private, peaceful and beautifully planned. Thank you team!", "ml": "വർക്കല ഹണിമൂൺ പാക്കേജ് തിരഞ്ഞെടുത്തു — സ്വകാര്യത, സമാധാനം, മനോഹര ആസൂത്രണം. നന്ദി ടീം!" } },
+    { "name": "Fathima P", "rating": 5, "place": { "en": "Malappuram", "ml": "മലപ്പുറം" }, "text": { "en": "Guruvayur trip with elders went so smoothly — pick-up, darshan help, meals, everything on time.", "ml": "മുതിർന്നവരോടൊപ്പം ഗുരുവായൂർ യാത്ര വളരെ സുഗമമായി — പിക്ക്-അപ്പ്, ദർശന സഹായം, ഭക്ഷണം എല്ലാം സമയത്ത്." } }
+  ]
+}
