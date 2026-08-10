@@ -152,6 +152,7 @@ window.PAITHRUKAM_DATA = {
       },
       {
         "id": "sabarimala-guruvayur",
+        "disabled": true,
         "category": "pilgrimage",
         "days": 3,
         "nights": 2,
